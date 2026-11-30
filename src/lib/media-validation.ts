@@ -1,6 +1,7 @@
 import "server-only";
 import { fileTypeFromBuffer } from "file-type";
 import { imageSize } from "image-size";
+import { BANNER_RULES, bannerFormatError, bannerSizeError } from "@/lib/banner-rules";
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -39,43 +40,40 @@ export async function validateImageFile(file: File): Promise<ImageValidationResu
   }
 }
 
-export const MAX_BANNER_IMAGE_BYTES = 5 * 1024 * 1024;
-export const MAX_BANNER_VIDEO_BYTES = 65 * 1024 * 1024;
-
 const ALLOWED_VIDEO_TYPES = new Set(["mp4", "webm"]);
 
 export type BannerFileResult =
   | { ok: true; buffer: Buffer; kind: "image" | "video" }
   | { ok: false; error: string };
 
-/** Banner images may be larger than regular media (full-bleed hero), so they get a 5 MB cap. */
-export async function validateBannerImage(file: File): Promise<BannerFileResult> {
-  if (file.size > MAX_BANNER_IMAGE_BYTES) {
-    return { ok: false, error: "Banner image must not exceed 5 MB." };
+export async function validateBannerImage(file: File, label: string): Promise<BannerFileResult> {
+  if (file.size > BANNER_RULES.image.maxBytes) {
+    return { ok: false, error: bannerSizeError(label, "image", file) };
   }
   const buffer = Buffer.from(await file.arrayBuffer());
   const detected = await fileTypeFromBuffer(buffer);
   if (!detected || !ALLOWED_IMAGE_TYPES.has(detected.ext)) {
-    return { ok: false, error: "Banner images must be JPG, PNG, WEBP, or AVIF." };
+    return { ok: false, error: bannerFormatError(label, "image", file.name) };
   }
+  const damaged = `${label}: "${file.name}" appears to be damaged and cannot be read. Export the image again and re-upload it.`;
   try {
     const { width, height } = imageSize(buffer);
-    if (!width || !height) return { ok: false, error: "The uploaded banner image is not valid." };
+    if (!width || !height) return { ok: false, error: damaged };
   } catch {
-    return { ok: false, error: "The uploaded banner image is not valid." };
+    return { ok: false, error: damaged };
   }
   return { ok: true, buffer, kind: "image" };
 }
 
 /** Sniffs the real container type (MP4/WebM) from magic bytes rather than trusting the filename or MIME header. */
-export async function validateBannerVideo(file: File): Promise<BannerFileResult> {
-  if (file.size > MAX_BANNER_VIDEO_BYTES) {
-    return { ok: false, error: "Banner video must not exceed 65 MB." };
+export async function validateBannerVideo(file: File, label: string): Promise<BannerFileResult> {
+  if (file.size > BANNER_RULES.video.maxBytes) {
+    return { ok: false, error: bannerSizeError(label, "video", file) };
   }
   const buffer = Buffer.from(await file.arrayBuffer());
   const detected = await fileTypeFromBuffer(buffer);
   if (!detected || !ALLOWED_VIDEO_TYPES.has(detected.ext)) {
-    return { ok: false, error: "Banner videos must be MP4 or WEBM." };
+    return { ok: false, error: bannerFormatError(label, "video", file.name) };
   }
   return { ok: true, buffer, kind: "video" };
 }

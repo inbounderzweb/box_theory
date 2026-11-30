@@ -2,16 +2,19 @@
 
 import { useRef, useState } from "react";
 import { uploadFileWithProgress } from "@/lib/upload-with-progress";
+import { BANNER_RULES, BANNER_SLOT_LABELS, bannerFormatError, bannerSizeError, type BannerKind } from "@/lib/banner-rules";
 
 type Slot = "desktopImage" | "mobileImage" | "desktopVideo" | "mobileVideo";
 type Asset = { url: string; resourceType: "image" | "video" };
 type Banner = Partial<Record<Slot, Asset>>;
 
-const SLOTS: { slot: Slot; label: string; hint: string; kind: "image" | "video" }[] = [
-  { slot: "desktopImage", label: "Desktop image", hint: "JPG, PNG, WEBP or AVIF — up to 5 MB. Shown ≥768px and behind the video.", kind: "image" },
-  { slot: "mobileImage", label: "Mobile image", hint: "JPG, PNG, WEBP or AVIF — up to 5 MB. Shown <768px (falls back to the desktop image).", kind: "image" },
-  { slot: "desktopVideo", label: "Desktop video", hint: "MP4 or WEBM — up to 65 MB. Autoplays muted on ≥768px.", kind: "video" },
-  { slot: "mobileVideo", label: "Mobile video", hint: "MP4 or WEBM — up to 65 MB. Autoplays muted on <768px.", kind: "video" },
+const hint = (kind: BannerKind, note: string) => `${BANNER_RULES[kind].formats} — up to ${BANNER_RULES[kind].maxMb} MB. ${note}`;
+
+const SLOTS: { slot: Slot; hint: string; kind: BannerKind }[] = [
+  { slot: "desktopImage", hint: hint("image", "Shown ≥768px and behind the video."), kind: "image" },
+  { slot: "mobileImage", hint: hint("image", "Shown <768px (falls back to the desktop image)."), kind: "image" },
+  { slot: "desktopVideo", hint: hint("video", "Autoplays muted on ≥768px."), kind: "video" },
+  { slot: "mobileVideo", hint: hint("video", "Autoplays muted on <768px."), kind: "video" },
 ];
 
 export function BannerForm({ initial, canEdit }: { initial: Banner; canEdit: boolean }) {
@@ -27,9 +30,22 @@ export function BannerForm({ initial, canEdit }: { initial: Banner; canEdit: boo
 
   function pick(slot: Slot, file: File | undefined) {
     if (!file) return;
-    const limit = SLOTS.find((s) => s.slot === slot)!.kind === "image" ? 5 : 65;
-    if (file.size > limit * 1024 * 1024) {
-      setMessage({ ok: false, text: `${file.name} exceeds the ${limit} MB limit.` });
+    const { kind } = SLOTS.find((s) => s.slot === slot)!;
+    const label = BANNER_SLOT_LABELS[slot];
+    const rules = BANNER_RULES[kind];
+    let error: string | null = null;
+    // Some browsers report no MIME type; the server checks the real file content either way.
+    if (file.type && !(rules.mimeTypes as readonly string[]).includes(file.type)) {
+      error = bannerFormatError(label, kind, file.name);
+    } else if (file.size === 0) {
+      error = `${label}: "${file.name}" is empty. Choose a different file.`;
+    } else if (file.size > rules.maxBytes) {
+      error = bannerSizeError(label, kind, file);
+    }
+    if (error) {
+      // Drop any earlier pending file so Save never uploads something other than what was last chosen.
+      clearPending(slot);
+      setMessage({ ok: false, text: error });
       if (inputs.current[slot]) inputs.current[slot]!.value = "";
       return;
     }
@@ -108,14 +124,14 @@ export function BannerForm({ initial, canEdit }: { initial: Banner; canEdit: boo
   return (
     <div className="flex flex-col gap-6">
       <div className="grid gap-5 md:grid-cols-2">
-        {SLOTS.map(({ slot, label, hint, kind }) => {
+        {SLOTS.map(({ slot, hint, kind }) => {
           const pendingUrl = previews[slot];
           const removed = removals.includes(slot);
           const currentUrl = removed ? undefined : (pendingUrl ?? banner[slot]?.url);
           return (
             <div key={slot} className="flex flex-col gap-3 rounded-xl border border-neutral-200 bg-white p-4">
               <div>
-                <p className="text-sm font-medium text-neutral-800">{label}</p>
+                <p className="text-sm font-medium text-neutral-800">{BANNER_SLOT_LABELS[slot]}</p>
                 <p className="text-xs text-neutral-500">{hint}</p>
               </div>
 
@@ -143,7 +159,7 @@ export function BannerForm({ initial, canEdit }: { initial: Banner; canEdit: boo
                       inputs.current[slot] = el;
                     }}
                     type="file"
-                    accept={kind === "image" ? "image/jpeg,image/png,image/webp,image/avif" : "video/mp4,video/webm"}
+                    accept={BANNER_RULES[kind].mimeTypes.join(",")}
                     onChange={(event) => pick(slot, event.target.files?.[0])}
                     className="max-w-full text-xs text-neutral-600 file:mr-3 file:rounded-lg file:border file:border-neutral-300 file:bg-white file:px-3 file:py-1.5 file:text-sm file:font-medium hover:file:bg-neutral-50"
                   />
