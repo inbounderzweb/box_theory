@@ -3,10 +3,10 @@ import type { NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/dal";
 import { can } from "@/lib/permissions";
-import { validateBannerImage, validateBannerVideo } from "@/lib/media-validation";
-import { BANNER_SLOT_LABELS } from "@/lib/banner-rules";
+import { isBannerUploadId, verifyBannerUpload } from "@/lib/banner-upload";
+import { deleteFromCloudinary } from "@/lib/cloudinary";
 import { logAction } from "@/services/audit.service";
-import { getLandingBanner, updateLandingBanner, deleteAllLandingBannerAssets, SLOT_KIND } from "@/services/landing-banner.service";
+import { getLandingBanner, updateLandingBanner, deleteAllLandingBannerAssets, SLOT_KIND, type BannerAsset } from "@/services/landing-banner.service";
 import { BANNER_SLOTS, type BannerSlot } from "@/models/LandingBanner";
 
 export async function GET() {
@@ -18,9 +18,8 @@ export async function GET() {
 }
 
 /**
- * Multipart update. Send any of the file fields `desktopImage`, `mobileImage`,
- * `desktopVideo`, `mobileVideo` to replace that slot, and/or repeat a `remove`
- * field naming a slot to clear it (the public site then uses its bundled default).
+ * Saves the banner. JSON body: `uploads` maps a slot to the publicId of a file already uploaded
+ * to Cloudinary (see ./sign), and `removals` lists slots to clear.
  */
 export async function PATCH(request: NextRequest) {
   const user = await getCurrentUser();
@@ -28,29 +27,36 @@ export async function PATCH(request: NextRequest) {
     return NextResponse.json({ error: "You do not have permission to change the landing banner. Ask an administrator for access." }, { status: 403 });
   }
 
-  let formData: FormData;
-  try {
-    formData = await request.formData();
-  } catch {
-    return NextResponse.json({ error: "The upload did not arrive completely. Check your connection and try again." }, { status: 400 });
+  const body = await request.json().catch(() => null);
+  if (!body) {
+    return NextResponse.json({ error: "The save request did not arrive completely. Check your connection and try again." }, { status: 400 });
   }
 
-  const uploads: Partial<Record<BannerSlot, Buffer>> = {};
+  const current = await getLandingBanner();
+  const uploads: Partial<Record<BannerSlot, BannerAsset>> = {};
+  const failures: string[] = [];
   for (const slot of BANNER_SLOTS) {
-    const file = formData.get(slot);
-    if (!(file instanceof File) || file.size === 0) continue;
-
-    const validate = SLOT_KIND[slot] === "image" ? validateBannerImage : validateBannerVideo;
-    const validation = await validate(file, BANNER_SLOT_LABELS[slot]);
-    if (!validation.ok) {
-      return NextResponse.json({ error: validation.error }, { status: 422 });
-    }
-    uploads[slot] = validation.buffer;
+    const publicId: unknown = body.uploads?.[slot];
+    // Accept only fresh uploads made for this slot, never a file that is already live.
+    if (!isBannerUploadId(slot, publicId) || publicId === current[slot]?.publicId) continue;
+    const result = await verifyBannerUpload(slot, publicId);
+    if (result.ok) uploads[slot] = result.asset;
+    else failures.push(result.error);
   }
 
-  const removals = formData
-    .getAll("remove")
-    .filter((value): value is BannerSlot => typeof value === "string" && (BANNER_SLOTS as readonly string[]).includes(value));
+  if (failures.length > 0) {
+    // Nothing is saved, so remove this request's files from Cloudinary.
+    await Promise.allSettled(
+      BANNER_SLOTS.filter((slot) => isBannerUploadId(slot, body.uploads?.[slot]) && body.uploads[slot] !== current[slot]?.publicId).map((slot) =>
+        deleteFromCloudinary(body.uploads[slot], SLOT_KIND[slot])
+      )
+    );
+    return NextResponse.json({ error: failures.join(" ") }, { status: 422 });
+  }
+
+  const removals: BannerSlot[] = Array.isArray(body.removals)
+    ? body.removals.filter((value: unknown): value is BannerSlot => (BANNER_SLOTS as readonly unknown[]).includes(value))
+    : [];
 
   if (Object.keys(uploads).length === 0 && removals.length === 0) {
     return NextResponse.json({ error: "There is nothing to save. Choose a new file or remove an existing one first." }, { status: 400 });

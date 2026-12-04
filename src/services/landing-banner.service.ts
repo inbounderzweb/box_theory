@@ -1,6 +1,6 @@
 import "server-only";
 import { connectToDatabase } from "@/lib/mongodb";
-import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
+import { deleteFromCloudinary } from "@/lib/cloudinary";
 import { LandingBanner, BANNER_SLOTS, type BannerSlot } from "@/models/LandingBanner";
 
 export type BannerAsset = { url: string; publicId: string; resourceType: "image" | "video"; bytes?: number };
@@ -37,7 +37,7 @@ export async function getLandingBanner(): Promise<LandingBannerData> {
 }
 
 export async function updateLandingBanner(
-  changes: { uploads: Partial<Record<BannerSlot, Buffer>>; removals: BannerSlot[] },
+  changes: { uploads: Partial<Record<BannerSlot, BannerAsset>>; removals: BannerSlot[] },
   userId: string
 ): Promise<LandingBannerData> {
   await connectToDatabase();
@@ -48,11 +48,9 @@ export async function updateLandingBanner(
   const orphans: BannerAsset[] = [];
 
   for (const slot of BANNER_SLOTS) {
-    const buffer = changes.uploads[slot];
-    if (buffer) {
-      const kind = SLOT_KIND[slot];
-      const result = await uploadToCloudinary(buffer, { folder: "landing-banner", resourceType: kind });
-      $set[slot] = { url: result.secureUrl, publicId: result.publicId, resourceType: kind, bytes: result.bytes };
+    const uploaded = changes.uploads[slot];
+    if (uploaded) {
+      $set[slot] = uploaded;
       if (existing[slot]) orphans.push(existing[slot]);
     } else if (changes.removals.includes(slot) && existing[slot]) {
       $unset[slot] = 1;

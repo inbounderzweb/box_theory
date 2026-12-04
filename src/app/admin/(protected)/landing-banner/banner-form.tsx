@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { uploadFileWithProgress } from "@/lib/upload-with-progress";
+import { bannerRequest, uploadBannerFile } from "@/lib/banner-direct-upload";
 import { BANNER_RULES, BANNER_SLOT_LABELS, bannerFormatError, bannerSizeError, type BannerKind } from "@/lib/banner-rules";
 
 type Slot = "desktopImage" | "mobileImage" | "desktopVideo" | "mobileVideo";
@@ -79,23 +79,32 @@ export function BannerForm({ initial, canEdit }: { initial: Banner; canEdit: boo
 
   async function save() {
     setMessage(null);
-    const formData = new FormData();
-    for (const [slot, file] of Object.entries(files)) formData.append(slot, file);
-    for (const slot of removals) formData.append("remove", slot);
-
     setProgress(0);
-    const result = await uploadFileWithProgress<Banner>("/api/admin/landing-banner", formData, setProgress, "PATCH");
-    setProgress(null);
 
-    if (!result.ok) {
-      setMessage({ ok: false, text: result.error });
+    const pending = Object.entries(files) as [Slot, File][];
+    const totalBytes = pending.reduce((sum, [, file]) => sum + file.size, 0);
+    let saved: Banner;
+    try {
+      const uploads: Partial<Record<Slot, string>> = {};
+      let doneBytes = 0;
+      for (const [slot, file] of pending) {
+        const { kind } = SLOTS.find((s) => s.slot === slot)!;
+        uploads[slot] = await uploadBannerFile(slot, kind, file, (loaded) => setProgress(Math.round(((doneBytes + loaded) / totalBytes) * 100)));
+        doneBytes += file.size;
+      }
+      if (pending.length > 0) setProgress(100);
+      saved = await bannerRequest<Banner>("/api/admin/landing-banner", "PATCH", { uploads, removals });
+    } catch (error) {
+      setMessage({ ok: false, text: error instanceof Error ? error.message : "Upload failed." });
       return;
+    } finally {
+      setProgress(null);
     }
     Object.values(previews).forEach((url) => url && URL.revokeObjectURL(url));
     setPreviews({});
     setFiles({});
     setRemovals([]);
-    setBanner(result.data);
+    setBanner(saved);
     for (const input of Object.values(inputs.current)) if (input) input.value = "";
     setMessage({ ok: true, text: "Landing banner updated." });
   }

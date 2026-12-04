@@ -1,7 +1,6 @@
 import "server-only";
 import { fileTypeFromBuffer } from "file-type";
 import { imageSize } from "image-size";
-import { BANNER_RULES, bannerFormatError, bannerSizeError } from "@/lib/banner-rules";
 
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -38,42 +37,4 @@ export async function validateImageFile(file: File): Promise<ImageValidationResu
   } catch {
     return { ok: false, error: "The uploaded file is not a valid image." };
   }
-}
-
-const ALLOWED_VIDEO_TYPES = new Set(["mp4", "webm"]);
-
-export type BannerFileResult =
-  | { ok: true; buffer: Buffer; kind: "image" | "video" }
-  | { ok: false; error: string };
-
-export async function validateBannerImage(file: File, label: string): Promise<BannerFileResult> {
-  if (file.size > BANNER_RULES.image.maxBytes) {
-    return { ok: false, error: bannerSizeError(label, "image", file) };
-  }
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const detected = await fileTypeFromBuffer(buffer);
-  if (!detected || !ALLOWED_IMAGE_TYPES.has(detected.ext)) {
-    return { ok: false, error: bannerFormatError(label, "image", file.name) };
-  }
-  const damaged = `${label}: "${file.name}" appears to be damaged and cannot be read. Export the image again and re-upload it.`;
-  try {
-    const { width, height } = imageSize(buffer);
-    if (!width || !height) return { ok: false, error: damaged };
-  } catch {
-    return { ok: false, error: damaged };
-  }
-  return { ok: true, buffer, kind: "image" };
-}
-
-/** Sniffs the real container type (MP4/WebM) from magic bytes rather than trusting the filename or MIME header. */
-export async function validateBannerVideo(file: File, label: string): Promise<BannerFileResult> {
-  if (file.size > BANNER_RULES.video.maxBytes) {
-    return { ok: false, error: bannerSizeError(label, "video", file) };
-  }
-  const buffer = Buffer.from(await file.arrayBuffer());
-  const detected = await fileTypeFromBuffer(buffer);
-  if (!detected || !ALLOWED_VIDEO_TYPES.has(detected.ext)) {
-    return { ok: false, error: bannerFormatError(label, "video", file.name) };
-  }
-  return { ok: true, buffer, kind: "video" };
 }

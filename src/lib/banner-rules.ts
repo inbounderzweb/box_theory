@@ -16,12 +16,14 @@ export const BANNER_RULES = {
     maxBytes: MAX_BANNER_IMAGE_MB * 1024 * 1024,
     maxMb: MAX_BANNER_IMAGE_MB,
     formats: "JPG, PNG, WEBP or AVIF",
+    extensions: ["jpg", "png", "webp", "avif"],
     mimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"],
   },
   video: {
     maxBytes: MAX_BANNER_VIDEO_MB * 1024 * 1024,
     maxMb: MAX_BANNER_VIDEO_MB,
     formats: "MP4 or WEBM",
+    extensions: ["mp4", "webm"],
     mimeTypes: ["video/mp4", "video/webm"],
   },
 } as const;
