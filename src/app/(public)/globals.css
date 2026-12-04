@@ -575,8 +575,10 @@
 .roofer-hero-note > p { --hero-rise-distance: 12px; animation: hero-rise .6s cubic-bezier(.22, 1, .36, 1) 2.89s backwards; }
 .roofer-hero .roofer-note-icon { display: inline-flex; animation: hero-fade .6s ease-out 2.89s backwards; }
 
-.roofer-hero .roofer-button { transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
-.roofer-hero .roofer-button:hover { background: var(--roofer-amber); transform: none; }
+/* See-through hero button: the border keeps it recognisable as a button over the video. */
+.roofer-hero .roofer-button { background: transparent; color: #fff; border: 1px solid #ffffffb3; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+.roofer-hero .roofer-button:hover { background: #ffffff1f; transform: none; }
+@media (max-width: 767px) { .roofer-hero .roofer-button { gap: 10px; padding: 12px 16px; font-size: 12px; } .roofer-hero .roofer-button > span { font-size: 16px; } }
 .roofer-hero .roofer-text-link:hover { color: inherit; }
 .roofer-hero .roofer-button > span, .roofer-hero .roofer-text-link > span { display: inline-block; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
 .roofer-hero .roofer-button:focus-visible > span, .roofer-hero .roofer-text-link:focus-visible > span { transform: translate(5px, -2px); }
