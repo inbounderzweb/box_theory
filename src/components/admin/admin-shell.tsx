@@ -28,6 +28,8 @@ const NAV_ICONS: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement
   enquiries: MailIcon,
   media: ImageIcon,
   banner: ImageIcon,
+  industries: LeafIcon,
+  products: ImageIcon,
   settings: GearIcon,
 };
 

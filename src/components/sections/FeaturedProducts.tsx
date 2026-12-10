@@ -3,38 +3,14 @@
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import type { PointerEvent } from "react";
-import { SOLUTIONS } from "@/lib/content";
-import type { Solution } from "@/lib/types";
 import { FeaturedEnquiry } from "./FeaturedEnquiry";
 import styles from "./FeaturedProducts.module.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const PRESENTATION: Record<string, {
-  image: string;
-  alt: string;
-  cutout?: boolean;
-  objectPosition?: string;
-}> = {
-  "corrugated-boxes": {
-    image: "/images/hero_section/box_png.png",
-    alt: "Kraft corrugated shipping carton with Box Theory branding and packing tape",
-    cutout: true,
-  },
-  "rigid-boxes": {
-    image: "/images/industries/premium-brands.jpg",
-    alt: "Kraft gift boxes with a botanical print and a black ribbon",
-    objectPosition: "center 85%",
-  },
-  "flexible-packaging": {
-    image: "/images/industries/food-beverage.jpg",
-    alt: "A coffee pouch held by a barista",
-  },
-};
+export type FeaturedProductCard = { id: string; name: string; image: string; imagePosition?: string; isCutout: boolean };
 
-const products = SOLUTIONS.filter(product => PRESENTATION[product.id]);
-function ProductCard({ product, index }: { product: Solution; index: number }) {
-  const media = PRESENTATION[product.id];
+function ProductCard({ product, index }: { product: FeaturedProductCard; index: number }) {
   const reduceMotion = useReducedMotion();
   const x = useMotionValue(0);
   const y = useMotionValue(0);
@@ -51,33 +27,34 @@ function ProductCard({ product, index }: { product: Solution; index: number }) {
   return (
     <motion.article
       data-reveal
-      className={`${styles.card} ${media.cutout ? styles.heroCard : ""}`}
+      className={`${styles.card} ${product.isCutout ? styles.heroCard : ""}`}
       initial={{ opacity: 0, y: reduceMotion ? 0 : 34 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: reduceMotion ? 0 : 0.95, delay: reduceMotion ? 0 : index * 0.13, ease: EASE }}
     >
       <div className={styles.visual} onPointerMove={followPointer} onPointerLeave={() => { x.set(0); y.set(0); }}>
-        {media.cutout && <><span className={styles.orbit} aria-hidden="true" /><span className={styles.floorShadow} aria-hidden="true" /></>}
+        {product.isCutout && <><span className={styles.orbit} aria-hidden="true" /><span className={styles.floorShadow} aria-hidden="true" /></>}
         <motion.div className={styles.imagePlane} style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 900 }}>
           <Image
-            src={media.image}
-            alt={media.alt}
+            src={product.image}
+            alt={product.name}
             fill
             sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 960px) 50vw, 40vw"
-            className={media.cutout ? styles.cutout : styles.photo}
-            style={media.objectPosition ? { objectPosition: media.objectPosition } : undefined}
+            className={product.isCutout ? styles.cutout : styles.photo}
+            style={product.imagePosition ? { objectPosition: product.imagePosition } : undefined}
           />
         </motion.div>
       </div>
       <div className={styles.cardBody}>
-        <h3>{product.title}</h3>
+        <h3>{product.name}</h3>
       </div>
     </motion.article>
   );
 }
 
-export function FeaturedProducts() {
+/** Product cards are managed in the admin panel under Featured Products. */
+export function FeaturedProducts({ products }: { products: FeaturedProductCard[] }) {
   const reduceMotion = useReducedMotion();
 
   return (
@@ -97,11 +74,15 @@ export function FeaturedProducts() {
           </div>
         </motion.div>
 
-        <div className={styles.grid}>
-          {products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
-        </div>
+        {products.length > 0 && (
+          <>
+            <div className={styles.grid}>
+              {products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
+            </div>
 
-        <hr className={styles.divider} aria-hidden="true" />
+            <hr className={styles.divider} aria-hidden="true" />
+          </>
+        )}
 
         <FeaturedEnquiry />
       </div>

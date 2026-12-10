@@ -7,6 +7,7 @@ import { ScrollEffects } from "@/components/sections/ScrollEffects";
 import { HeroVideo } from "@/components/sections/HeroVideo";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { SITE } from "@/lib/content";
+import { listActiveFeaturedProducts } from "@/services/featured-product.service";
 import { getLandingBanner } from "@/services/landing-banner.service";
 
 const faqs = [
@@ -26,7 +27,7 @@ const MARQUEE_ITEMS = ["Packaging Consultancy", "Packaging Design & Development"
 const HERO_ALT = "Box Theory delivery truck at a warehouse dock with a branded carton and tape roll in warm light";
 
 export default async function Page() {
-  const banner = await getLandingBanner();
+  const [banner, featuredProducts] = await Promise.all([getLandingBanner(), listActiveFeaturedProducts()]);
   const common = { alt: HERO_ALT, fill: true, priority: true, quality: 80 } as const;
   const heroDesktop = banner.desktopImage ? getImageProps({ ...common, src: banner.desktopImage.url, sizes: "100vw" }).props : null;
   // Mobile falls back to the desktop image if only one image was uploaded.
@@ -84,7 +85,7 @@ export default async function Page() {
         <ProcessJourney />
       </div>
 
-      <FeaturedProducts />
+      <FeaturedProducts products={featuredProducts} />
 
       <section className="roofer-section roofer-faq"><div className="roofer-container roofer-split"><div><p className="roofer-eyebrow">FAQs</p>
       <h2>No Questions <br />Left Unboxed.</h2>

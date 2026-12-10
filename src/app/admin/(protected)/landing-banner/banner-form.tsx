@@ -11,10 +11,10 @@ type Banner = Partial<Record<Slot, Asset>>;
 const hint = (kind: BannerKind, note: string) => `${BANNER_RULES[kind].formats} — up to ${BANNER_RULES[kind].maxMb} MB. ${note}`;
 
 const SLOTS: { slot: Slot; hint: string; kind: BannerKind }[] = [
-  { slot: "desktopImage", hint: hint("image", "Shown ≥768px and behind the video."), kind: "image" },
-  { slot: "mobileImage", hint: hint("image", "Shown <768px (falls back to the desktop image)."), kind: "image" },
-  { slot: "desktopVideo", hint: hint("video", "Autoplays muted on ≥768px."), kind: "video" },
-  { slot: "mobileVideo", hint: hint("video", "Autoplays muted on <768px."), kind: "video" },
+  { slot: "desktopImage", hint: hint("image", "Recommended size: 1920 × 1080 px. Shown ≥768px and behind the video."), kind: "image" },
+  { slot: "mobileImage", hint: hint("image", "Recommended size: 1080 × 1920 px. Shown <768px (falls back to the desktop image)."), kind: "image" },
+  { slot: "desktopVideo", hint: hint("video", "Recommended size: 1920 × 1080 px. Autoplays muted on ≥768px."), kind: "video" },
+  { slot: "mobileVideo", hint: hint("video", "Recommended size: 720 × 1280 px. Autoplays muted on <768px."), kind: "video" },
 ];
 
 export function BannerForm({ initial, canEdit }: { initial: Banner; canEdit: boolean }) {
