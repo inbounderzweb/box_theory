@@ -1,6 +1,5 @@
 import "server-only";
 import { connectToDatabase } from "@/lib/mongodb";
-import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
 import { Industry } from "@/models/Industry";
 
 export type IndustryInput = { name: string; description: string; isActive: boolean };
@@ -28,35 +27,18 @@ export async function getIndustryById(id: string) {
   return Industry.findById(id).lean();
 }
 
-async function uploadImage(buffer: Buffer) {
-  const result = await uploadToCloudinary(buffer, { folder: "industries", resourceType: "image" });
-  return { url: result.secureUrl, publicId: result.publicId };
-}
+// Pictures belong to the media library, so editing or deleting here never removes the file itself.
+export type PictureRef = { url: string; publicId: string };
 
-/** Failures are logged, not thrown: a leftover file must not undo a change that is already saved. */
-async function removeImage(publicId: string) {
-  await deleteFromCloudinary(publicId).catch((error) => console.error(`Cloudinary delete failed for ${publicId}:`, error));
-}
-
-export async function createIndustry(input: IndustryInput, imageBuffer?: Buffer) {
+export async function createIndustry(input: IndustryInput, image: PictureRef) {
   await connectToDatabase();
   const last = await Industry.findOne().sort({ displayOrder: -1 }).lean();
-  const image = imageBuffer ? await uploadImage(imageBuffer) : undefined;
   return Industry.create({ ...input, image, displayOrder: (last?.displayOrder ?? -1) + 1 });
 }
 
-export async function updateIndustry(id: string, input: IndustryInput, imageBuffer?: Buffer) {
+export async function updateIndustry(id: string, input: IndustryInput, image?: PictureRef) {
   await connectToDatabase();
-  const existing = await Industry.findById(id);
-  if (!existing) return null;
-
-  const oldPublicId = existing.image?.publicId;
-  existing.set(input);
-  if (imageBuffer) existing.set("image", await uploadImage(imageBuffer));
-  await existing.save();
-  // Delete the old picture only after the database points at the new one.
-  if (imageBuffer && oldPublicId) await removeImage(oldPublicId);
-  return existing;
+  return Industry.findByIdAndUpdate(id, image ? { ...input, image } : input, { new: true });
 }
 
 export async function setIndustryActive(id: string, isActive: boolean) {
@@ -66,8 +48,7 @@ export async function setIndustryActive(id: string, isActive: boolean) {
 
 export async function deleteIndustry(id: string) {
   await connectToDatabase();
-  const deleted = await Industry.findByIdAndDelete(id);
-  if (deleted?.image?.publicId) await removeImage(deleted.image.publicId);
+  await Industry.findByIdAndDelete(id);
 }
 
 export async function reorderIndustry(id: string, direction: "up" | "down") {

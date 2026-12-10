@@ -6,6 +6,8 @@ import { cloudinaryThumbnail } from "@/lib/cloudinary-url";
 import type { MediaItem } from "@/types/media";
 import type { MediaUsage } from "@/services/media.service";
 
+const USAGE_LABELS = { blog: "Blog", testimonial: "Testimonial", industry: "Industry", product: "Featured product" } as const;
+
 export function MediaDetailModal({
   media,
   onClose,
@@ -132,7 +134,7 @@ export function MediaDetailModal({
             <ul className="list-inside list-disc text-sm text-neutral-700">
               {usage.map((entry) => (
                 <li key={`${entry.type}-${entry.id}`}>
-                  {entry.type === "blog" ? "Blog" : "Testimonial"}: {entry.title}
+                  {USAGE_LABELS[entry.type]}: {entry.title}
                 </li>
               ))}
             </ul>

@@ -1,6 +1,5 @@
 import "server-only";
 import { connectToDatabase } from "@/lib/mongodb";
-import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
 import { FeaturedProduct } from "@/models/FeaturedProduct";
 
 export type FeaturedProductInput = { name: string; isCutout: boolean; isActive: boolean };
@@ -35,38 +34,27 @@ export async function getFeaturedProductById(id: string) {
   return FeaturedProduct.findById(id).lean();
 }
 
-async function uploadImage(buffer: Buffer) {
-  const result = await uploadToCloudinary(buffer, { folder: "featured-products", resourceType: "image" });
-  return { url: result.secureUrl, publicId: result.publicId };
-}
+// Pictures belong to the media library, so editing or deleting here never removes the file itself.
+export type PictureRef = { url: string; publicId: string };
 
-/** Failures are logged, not thrown: a leftover file must not undo a change that is already saved. */
-async function removeImage(publicId: string) {
-  await deleteFromCloudinary(publicId).catch((error) => console.error(`Cloudinary delete failed for ${publicId}:`, error));
-}
-
-export async function createFeaturedProduct(input: FeaturedProductInput, imageBuffer: Buffer) {
+export async function createFeaturedProduct(input: FeaturedProductInput, image: PictureRef) {
   await connectToDatabase();
   const last = await FeaturedProduct.findOne().sort({ displayOrder: -1 }).lean();
-  const image = await uploadImage(imageBuffer);
   return FeaturedProduct.create({ ...input, image, displayOrder: (last?.displayOrder ?? -1) + 1 });
 }
 
-export async function updateFeaturedProduct(id: string, input: FeaturedProductInput, imageBuffer?: Buffer) {
+export async function updateFeaturedProduct(id: string, input: FeaturedProductInput, image?: PictureRef) {
   await connectToDatabase();
   const existing = await FeaturedProduct.findById(id);
   if (!existing) return null;
 
-  const oldPublicId = existing.image.publicId;
+  const pictureChanged = image && image.publicId !== existing.image.publicId;
   existing.set(input);
-  if (imageBuffer) {
-    existing.set("image", await uploadImage(imageBuffer));
+  if (pictureChanged) {
+    existing.set("image", image);
     existing.set("imagePosition", undefined); // framing belonged to the old picture
   }
-  await existing.save();
-  // Delete the old picture only after the database points at the new one.
-  if (imageBuffer) await removeImage(oldPublicId);
-  return existing;
+  return existing.save();
 }
 
 export async function setFeaturedProductActive(id: string, isActive: boolean) {
@@ -76,8 +64,7 @@ export async function setFeaturedProductActive(id: string, isActive: boolean) {
 
 export async function deleteFeaturedProduct(id: string) {
   await connectToDatabase();
-  const deleted = await FeaturedProduct.findByIdAndDelete(id);
-  if (deleted) await removeImage(deleted.image.publicId);
+  await FeaturedProduct.findByIdAndDelete(id);
 }
 
 export async function reorderFeaturedProduct(id: string, direction: "up" | "down") {

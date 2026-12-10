@@ -10,11 +10,15 @@ export function MediaPicker({
   label,
   initial = null,
   folder = "general",
+  hint,
+  removable = true,
 }: {
   name: string;
   label: string;
   initial?: MediaItem | null;
   folder?: string;
+  hint?: string;
+  removable?: boolean;
 }) {
   const [selected, setSelected] = useState<MediaItem | null>(initial);
   const [isOpen, setIsOpen] = useState(false);
@@ -22,6 +26,7 @@ export function MediaPicker({
   return (
     <div className="flex flex-col gap-2">
       <span className="text-sm font-medium text-neutral-700">{label}</span>
+      {hint && <p className="text-xs text-neutral-500">{hint}</p>}
       <input type="hidden" name={name} value={selected?._id ?? ""} />
 
       {selected ? (
@@ -42,13 +47,11 @@ export function MediaPicker({
               >
                 Change Image
               </button>
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="text-sm text-red-600 underline"
-              >
-                Remove
-              </button>
+              {removable && (
+                <button type="button" onClick={() => setSelected(null)} className="text-sm text-red-600 underline">
+                  Remove
+                </button>
+              )}
             </div>
           </div>
         </div>
@@ -65,6 +68,7 @@ export function MediaPicker({
       {isOpen && (
         <MediaPickerModal
           folder={folder}
+          current={selected}
           onClose={() => setIsOpen(false)}
           onSelect={(media) => {
             setSelected(media);
@@ -76,131 +80,148 @@ export function MediaPicker({
   );
 }
 
+/** One window to upload a new picture or pick one that was uploaded before. */
 export function MediaPickerModal({
   folder,
+  current = null,
   onClose,
   onSelect,
 }: {
   folder: string;
+  current?: MediaItem | null;
   onClose: () => void;
   onSelect: (media: MediaItem) => void;
 }) {
-  const [tab, setTab] = useState<"library" | "upload">("library");
   const [search, setSearch] = useState("");
+  const [page, setPage] = useState(1);
+  const [pages, setPages] = useState(1);
   const [items, setItems] = useState<MediaItem[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [chosen, setChosen] = useState<MediaItem | null>(current);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
-    if (tab !== "library") return;
     const controller = new AbortController();
 
     const timeout = setTimeout(() => {
       setIsLoading(true);
-      const params = new URLSearchParams({ limit: "24" });
+      setError("");
+      const params = new URLSearchParams({ limit: "24", page: String(page) });
       if (search) params.set("search", search);
 
       fetch(`/api/media?${params.toString()}`, { signal: controller.signal })
-        .then((res) => res.json())
-        .then((data: { items: MediaItem[] }) => setItems(data.items ?? []))
-        .catch(() => {})
-        .finally(() => setIsLoading(false));
+        .then((res) => {
+          if (!res.ok) throw new Error();
+          return res.json();
+        })
+        .then((data: { items: MediaItem[]; pages: number }) => {
+          setPages(data.pages);
+          // Later pages are appended; skip anything already listed, such as a picture uploaded just now.
+          setItems((prev) => (page === 1 ? data.items : [...prev, ...data.items.filter((item) => !prev.some((p) => p._id === item._id))]));
+          setIsLoading(false);
+        })
+        .catch(() => {
+          if (controller.signal.aborted) return;
+          setError("Could not load your pictures. Refresh the page and sign in again if needed.");
+          setIsLoading(false);
+        });
     }, 250);
 
     return () => {
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [tab, search]);
+  }, [search, page]);
 
   return (
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Select media"
+      aria-label="Select picture"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       onClick={onClose}
     >
-      <div
-        onClick={(event) => event.stopPropagation()}
-        className="flex max-h-[85vh] w-full max-w-2xl flex-col rounded-xl bg-white p-6 shadow-xl"
-      >
-        <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-neutral-900">Media Library</h2>
+      <div onClick={(event) => event.stopPropagation()} className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-xl bg-white shadow-xl">
+        <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4">
+          <h2 className="text-lg font-semibold text-neutral-900">Select picture</h2>
           <button type="button" onClick={onClose} aria-label="Close" className="text-neutral-500 hover:text-neutral-800">
             ✕
           </button>
         </div>
 
-        <div className="mb-4 flex gap-2 border-b border-neutral-200">
-          <TabButton active={tab === "library"} onClick={() => setTab("library")}>
-            Choose From Library
-          </TabButton>
-          <TabButton active={tab === "upload"} onClick={() => setTab("upload")}>
-            Upload New
-          </TabButton>
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-6 py-4">
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setPage(1);
+            }}
+            // The picker sits inside the page's form, so Enter must not submit it.
+            onKeyDown={(event) => event.key === "Enter" && event.preventDefault()}
+            placeholder="Search your pictures…"
+            className="rounded-lg border border-neutral-300 px-3 py-2 text-sm"
+          />
+
+          <MediaUploadForm
+            folder={folder}
+            onUploaded={(media) => {
+              setItems((prev) => [media, ...prev]);
+              setChosen(media);
+            }}
+          />
+
+          {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+          {!isLoading && !error && items.length === 0 && (
+            <p className="text-sm text-neutral-500">{search ? "No pictures match your search." : "No pictures uploaded yet."}</p>
+          )}
+
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {items.map((item) => {
+              const isChosen = chosen?._id === item._id;
+              return (
+                <button
+                  key={item._id}
+                  type="button"
+                  aria-pressed={isChosen}
+                  onClick={() => setChosen(item)}
+                  onDoubleClick={() => onSelect(item)}
+                  className={`relative flex flex-col overflow-hidden rounded-lg border text-left ${
+                    isChosen ? "border-indigo-600 ring-2 ring-indigo-600" : "border-neutral-200 hover:border-indigo-400"
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- admin-only picker grid */}
+                  <img src={cloudinaryThumbnail(item.secureUrl, 300)} alt={item.altText ?? ""} className="aspect-square w-full bg-neutral-100 object-contain" />
+                  <span className="truncate px-2 pt-1 text-xs text-neutral-700">{item.filename}</span>
+                  <span className="px-2 pb-1 text-xs text-neutral-400">{item.width && item.height ? `${item.width} × ${item.height}` : ""}</span>
+                  {isChosen && <span aria-hidden="true" className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 text-sm text-white">✓</span>}
+                </button>
+              );
+            })}
+          </div>
+
+          {isLoading && <p className="text-sm text-neutral-500">Loading…</p>}
+          {!isLoading && page < pages && (
+            <button type="button" onClick={() => setPage(page + 1)} className="mx-auto rounded-lg border border-neutral-300 px-4 py-2 text-sm hover:bg-neutral-50">
+              Load more
+            </button>
+          )}
         </div>
 
-        <div className="min-h-0 flex-1 overflow-y-auto">
-          {tab === "library" ? (
-            <div className="flex flex-col gap-4">
-              <input
-                type="text"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Search by filename, alt text…"
-                className="rounded-lg border border-neutral-300 px-3 py-2 text-sm"
-              />
-
-              {isLoading && <p className="text-sm text-neutral-500">Loading…</p>}
-              {!isLoading && items.length === 0 && (
-                <p className="text-sm text-neutral-500">No media found.</p>
-              )}
-
-              <div className="grid grid-cols-4 gap-3">
-                {items.map((item) => (
-                  <button
-                    key={item._id}
-                    type="button"
-                    onClick={() => onSelect(item)}
-                    className="group overflow-hidden rounded-lg border border-neutral-200 hover:ring-2 hover:ring-indigo-500"
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- admin-only picker grid */}
-                    <img
-                      src={cloudinaryThumbnail(item.secureUrl, 200)}
-                      alt={item.altText ?? ""}
-                      className="aspect-square w-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <MediaUploadForm folder={folder} onUploaded={onSelect} />
-          )}
+        <div className="flex justify-end gap-3 border-t border-neutral-200 px-6 py-4">
+          <button type="button" onClick={onClose} className="rounded-lg border border-neutral-300 px-4 py-2 text-sm hover:bg-neutral-50">
+            Cancel
+          </button>
+          <button
+            type="button"
+            disabled={!chosen}
+            onClick={() => chosen && onSelect(chosen)}
+            className="rounded-lg bg-neutral-900 px-4 py-2 text-sm text-white disabled:opacity-50"
+          >
+            Select
+          </button>
         </div>
       </div>
     </div>
-  );
-}
-
-function TabButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium ${
-        active ? "border-indigo-600 text-indigo-600" : "border-transparent text-neutral-500 hover:text-neutral-700"
-      }`}
-    >
-      {children}
-    </button>
   );
 }

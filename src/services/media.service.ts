@@ -3,10 +3,12 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { Media } from "@/models/Media";
 import { BlogPost } from "@/models/BlogPost";
 import { Testimonial } from "@/models/Testimonial";
+import { Industry } from "@/models/Industry";
+import { FeaturedProduct } from "@/models/FeaturedProduct";
 import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
 import { getPagination, totalPages, startOfMonth } from "@/lib/utils";
 
-export type MediaUsage = { type: "blog" | "testimonial"; id: string; title: string };
+export type MediaUsage = { type: "blog" | "testimonial" | "industry" | "product"; id: string; title: string };
 
 export class MediaInUseError extends Error {
   usage: MediaUsage[];
@@ -43,6 +45,11 @@ export async function getMediaById(id: string) {
   return Media.findById(id).lean();
 }
 
+export async function getMediaByPublicId(publicId: string) {
+  await connectToDatabase();
+  return Media.findOne({ publicId }).lean();
+}
+
 export async function uploadMedia(
   buffer: Buffer,
   meta: { filename: string; folder: string; altText?: string },
@@ -73,14 +80,21 @@ export async function updateMediaMetadata(id: string, updates: { altText?: strin
 
 export async function findMediaUsage(id: string): Promise<MediaUsage[]> {
   await connectToDatabase();
-  const [blogPosts, testimonials] = await Promise.all([
+  // Industries and featured products store the picture itself, so they are matched by publicId.
+  const media = await Media.findById(id).select("publicId").lean();
+  const byPicture = media ? { "image.publicId": media.publicId } : null;
+  const [blogPosts, testimonials, industries, products] = await Promise.all([
     BlogPost.find({ featuredImage: id }).select("title").lean(),
     Testimonial.find({ image: id }).select("authorName").lean(),
+    byPicture ? Industry.find(byPicture).select("name").lean() : [],
+    byPicture ? FeaturedProduct.find(byPicture).select("name").lean() : [],
   ]);
 
   return [
     ...blogPosts.map((post) => ({ type: "blog" as const, id: post._id.toString(), title: post.title })),
     ...testimonials.map((t) => ({ type: "testimonial" as const, id: t._id.toString(), title: t.authorName })),
+    ...industries.map((i) => ({ type: "industry" as const, id: i._id.toString(), title: i.name })),
+    ...products.map((p) => ({ type: "product" as const, id: p._id.toString(), title: p.name })),
   ];
 }
 

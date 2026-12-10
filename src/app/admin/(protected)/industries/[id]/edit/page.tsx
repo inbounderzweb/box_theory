@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { isValidObjectId } from "mongoose";
+import { getPicture } from "@/lib/picture";
 import { getIndustryById } from "@/services/industry.service";
 import { IndustryForm } from "../../industry-form";
 import { saveIndustryAction } from "../../actions";
@@ -11,6 +12,7 @@ export default async function EditIndustryPage({ params }: { params: Promise<{ i
   const { id } = await params;
   const industry = isValidObjectId(id) ? await getIndustryById(id) : null;
   if (!industry) notFound();
+  const picture = await getPicture(industry.image);
 
   return (
     <div className="flex flex-col gap-6">
@@ -18,7 +20,7 @@ export default async function EditIndustryPage({ params }: { params: Promise<{ i
       <IndustryForm
         action={saveIndustryAction.bind(null, id)}
         submitLabel="Save Changes"
-        defaultValues={{ name: industry.name, description: industry.description, isActive: industry.isActive, imageUrl: industry.image?.url }}
+        defaultValues={{ name: industry.name, description: industry.description, isActive: industry.isActive, picture }}
       />
     </div>
   );

@@ -4,7 +4,8 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/dal";
 import { can } from "@/lib/permissions";
-import { validateImageFile } from "@/lib/media-validation";
+import { isValidObjectId } from "mongoose";
+import { getMediaById } from "@/services/media.service";
 import { featuredProductInputSchema } from "@/validations/featured-product.schema";
 import * as productService from "@/services/featured-product.service";
 import { logAction } from "@/services/audit.service";
@@ -43,21 +44,18 @@ export async function saveFeaturedProductAction(id: string | null, _prev: Featur
   const validated = featuredProductInputSchema.safeParse(values);
   if (!validated.success) return { errors: validated.error.flatten().fieldErrors, values };
 
-  let imageBuffer: Buffer | undefined;
-  const file = formData.get("image");
-  if (file instanceof File && file.size > 0) {
-    const image = await validateImageFile(file);
-    if (!image.ok) return { errors: { image: [image.error] }, values };
-    imageBuffer = image.buffer;
-  } else if (!id) {
-    return { errors: { image: ["Please choose a picture for this product."] }, values };
-  }
+  // The form sends the id of a picture in the media library.
+  const mediaId = String(formData.get("mediaId") ?? "");
+  const media = isValidObjectId(mediaId) ? await getMediaById(mediaId) : null;
+  if (mediaId && !media) return { errors: { image: ["That picture is no longer in the library. Please select another."] }, values };
+  if (!id && !media) return { errors: { image: ["Please select a picture for this product."] }, values };
+  const image = media ? { url: media.secureUrl, publicId: media.publicId } : undefined;
 
   let savedId: string;
   try {
     const saved = id
-      ? await productService.updateFeaturedProduct(id, validated.data, imageBuffer)
-      : await productService.createFeaturedProduct(validated.data, imageBuffer!);
+      ? await productService.updateFeaturedProduct(id, validated.data, image)
+      : await productService.createFeaturedProduct(validated.data, image!);
     if (!saved) return { message: "This product no longer exists.", values };
     savedId = saved._id.toString();
   } catch (error) {
