@@ -141,7 +141,7 @@ export function IndustriesCarousel({ cards, content: c }: { cards: IndustryCard[
 
           <div id="industry-preview" role="region" aria-label={selected.name} className={styles.preview}>
             <AnimatePresence initial={false}>
-              <motion.div key={selected.id} className={styles.imageLayer} initial={{ opacity: 0, scale: reduceMotion ? 1 : 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.75, ease: EASE }} aria-hidden="true">
+              <motion.div key={selected.id} className={styles.imageLayer} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.75, ease: EASE }} aria-hidden="true">
                 {selected.image ? <Image src={selected.image} alt="" fill sizes="(max-width: 900px) calc(100vw - 40px), 55vw" unoptimized={selected.image.endsWith(".svg")} className={styles.image} style={{ objectPosition: IMAGE_POSITION[selected.id] ?? "center" }} /> : <div className={styles.imageFallback}><Icon id={selected.id} /></div>}
               </motion.div>
             </AnimatePresence>

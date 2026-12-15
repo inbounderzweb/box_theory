@@ -43,7 +43,7 @@
 .directoryFooter p { color: #e3d9c9; font-size: 11px; line-height: 1.8; }
 .directoryFooter p > span { color: #b9ac9b; }
 .mobilePicker { display: none; }
-.caption { position: absolute; bottom: 0; inset-inline: 0; padding: 30px; }
+.caption { position: absolute; bottom: 0; inset-inline: 0; padding: 30px; text-shadow: 0 1px 2px #000000b3, 0 2px 14px #00000080; }
 .captionNumber { font-size: 12px; font-variant-numeric: tabular-nums; color: #f3e9d7; }
 .captionNumber > span { font-size: 10px; color: #ffffffb3; }
 .section .captionTitle { margin-top: 8px; color: #fffaf1; font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.13; letter-spacing: -.03em; }
@@ -51,10 +51,10 @@
 @media (max-width: 900px) { .caption { padding: 24px 22px; } .section .captionTitle { font-size: clamp(26px, 7vw, 34px); } }
 .preview { grid-column: 1; grid-row: 1; position: relative; isolation: isolate; min-height: 550px; overflow: hidden; border-radius: 10px; background: #665844; border: 1px solid #ffffff17; }
 .imageLayer { position: absolute; inset: 0; z-index: -2; }
-.image { object-fit: cover; }
-.imageFallback { display: grid; place-items: center; height: 100%; background: radial-gradient(ellipse at 60% 30%, #b9a07b, #65523f); }
+.image { object-fit: cover; object-position: center; }
+.imageFallback { display: grid; place-items: center; height: 100%; background: #665844; }
 .imageFallback svg { width: 35%; height: 35%; color: #f6efdf75; }
-.shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #16110c50 0%, #21171000 28%, #2117109c 55%, #211710f5 100%); }
+.shade { display: none; }
 .previewTop { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 25px 26px; }
 .previewBadge { display: inline-flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 4px; background: #211710b8; color: white; font-size: 9px; letter-spacing: .1em; }
 .previewBadge svg { width: 23px; height: 23px; }
@@ -159,8 +159,6 @@
   .sector:hover .sectorName, .previewLink:hover .ctaArrow, .footer a:hover svg { transform: none; }
 }
 /* Interaction polish: gentle image zoom, row nudge and a soft tint on unselected hover. */
-.preview .image { transition: scale 1.2s cubic-bezier(.22, 1, .36, 1); }
-.preview:hover .image { scale: 1.04; }
 .preview { transition: box-shadow .5s, border-color .5s; }
 .preview:hover { border-color: #d0b58a55; box-shadow: 0 28px 60px -34px #00000099; }
 .sector:not([aria-pressed="true"]):hover::before { opacity: .14; transform: scaleX(1); }
@@ -170,7 +168,6 @@
 .footer > a { transition: color .3s; }
 .footer > a:hover { color: #fff8e6; }
 @media (hover: none), (prefers-reduced-motion: reduce) {
-  .preview:hover .image { scale: 1; }
   .priorities li:hover { transform: none; }
 }
 .footer > a { margin-left: auto; }
