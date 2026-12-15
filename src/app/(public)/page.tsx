@@ -5,8 +5,10 @@ import { FeaturedProducts } from "@/components/sections/FeaturedProducts";
 import { ProcessJourney } from "@/components/sections/ProcessJourney";
 import { ScrollEffects } from "@/components/sections/ScrollEffects";
 import { HeroVideo } from "@/components/sections/HeroVideo";
+import type { WhyChooseUsContent } from "@/config/why-choose-us";
 import { WhyChooseUs } from "@/components/sections/WhyChooseUs";
 import { SITE } from "@/lib/content";
+import { getSiteContent, getSiteImage } from "@/services/site-image.service";
 import { listActiveFeaturedProducts } from "@/services/featured-product.service";
 import { getLandingBanner } from "@/services/landing-banner.service";
 
@@ -27,7 +29,7 @@ const MARQUEE_ITEMS = ["Packaging Consultancy", "Packaging Design & Development"
 const HERO_ALT = "Box Theory delivery truck at a warehouse dock with a branded carton and tape roll in warm light";
 
 export default async function Page() {
-  const [banner, featuredProducts] = await Promise.all([getLandingBanner(), listActiveFeaturedProducts()]);
+  const [banner, featuredProducts, whyChooseImage, whyChooseContent] = await Promise.all([getLandingBanner(), listActiveFeaturedProducts(), getSiteImage("why-choose-us"), getSiteContent<WhyChooseUsContent>("why-choose-us")]);
   const common = { alt: HERO_ALT, fill: true, priority: true, quality: 80 } as const;
   const heroDesktop = banner.desktopImage ? getImageProps({ ...common, src: banner.desktopImage.url, sizes: "100vw" }).props : null;
   // Mobile falls back to the desktop image if only one image was uploaded.
@@ -74,7 +76,7 @@ export default async function Page() {
         </div>
       </section>
 
-      <WhyChooseUs />
+      <WhyChooseUs image={whyChooseImage?.url} content={whyChooseContent} />
       </div>
 
       <IndustriesServed />

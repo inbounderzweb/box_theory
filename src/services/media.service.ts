@@ -5,10 +5,11 @@ import { BlogPost } from "@/models/BlogPost";
 import { Testimonial } from "@/models/Testimonial";
 import { Industry } from "@/models/Industry";
 import { FeaturedProduct } from "@/models/FeaturedProduct";
+import { SiteImage } from "@/models/SiteImage";
 import { uploadToCloudinary, deleteFromCloudinary } from "@/lib/cloudinary";
 import { getPagination, totalPages, startOfMonth } from "@/lib/utils";
 
-export type MediaUsage = { type: "blog" | "testimonial" | "industry" | "product"; id: string; title: string };
+export type MediaUsage = { type: "blog" | "testimonial" | "industry" | "product" | "section"; id: string; title: string };
 
 export class MediaInUseError extends Error {
   usage: MediaUsage[];
@@ -83,11 +84,12 @@ export async function findMediaUsage(id: string): Promise<MediaUsage[]> {
   // Industries and featured products store the picture itself, so they are matched by publicId.
   const media = await Media.findById(id).select("publicId").lean();
   const byPicture = media ? { "image.publicId": media.publicId } : null;
-  const [blogPosts, testimonials, industries, products] = await Promise.all([
+  const [blogPosts, testimonials, industries, products, sections] = await Promise.all([
     BlogPost.find({ featuredImage: id }).select("title").lean(),
     Testimonial.find({ image: id }).select("authorName").lean(),
     byPicture ? Industry.find(byPicture).select("name").lean() : [],
     byPicture ? FeaturedProduct.find(byPicture).select("name").lean() : [],
+    byPicture ? SiteImage.find(byPicture).select("key").lean() : [],
   ]);
 
   return [
@@ -95,6 +97,7 @@ export async function findMediaUsage(id: string): Promise<MediaUsage[]> {
     ...testimonials.map((t) => ({ type: "testimonial" as const, id: t._id.toString(), title: t.authorName })),
     ...industries.map((i) => ({ type: "industry" as const, id: i._id.toString(), title: i.name })),
     ...products.map((p) => ({ type: "product" as const, id: p._id.toString(), title: p.name })),
+    ...sections.map((s) => ({ type: "section" as const, id: s._id.toString(), title: s.key === "why-choose-us" ? "Why Choose Us picture" : s.key })),
   ];
 }
 

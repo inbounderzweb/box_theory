@@ -1,31 +1,19 @@
 "use client";
 
 import { useRef } from "react";
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
+import { DEFAULT_WHY_CHOOSE_US_CONTENT, type WhyChooseUsContent } from "@/config/why-choose-us";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { title } from "node:process";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-// const FEATURES = [
-//   { title: "Innovative Child Safety", body: "Detects child height and weight to restrict lift operation." },
-//   { title: "Automatic Rescue Device", body: "Moves the lift to the nearest floor and opens doors during power failure." },
-//   { title: "Inbuilt Stabiliser", body: "Inbuilt stabiliser with automatic low-voltage adjustment up to 330 V." },
-//   { title: "40% Power Saving", body: "Sleep mode with frequency converter, saving up to 40% power." },
-//   { title: "Smooth, Level Stops", body: "High-accuracy levelling for smooth, jerk-free stops at every floor." },
-//   { title: "Three levels of protection", body: "Safety circuit to prevent over-travel at the ends of the shaft." },
-// ] as const;
+/** `image` is the picture beside the cards, chosen in the admin panel under Why Choose Us; falls back to a default. */
+export const DEFAULT_WHY_CHOOSE_IMAGE = "/images/hero_section/box_png.png";
 
-const FEATURES = [
-  { title:" Packaging Consultancy", body:"In-depth product briefings and competitor research to find the right packaging for your product."},
-  { title:"Smart Sourcing.", body:"The right materials and manufacturing partners at the right cost."},
-  { title:"End-to-End Execution with Prototyping", body:"From competitor research, design, and prototyping to manufacturing and delivery." },
-  { title:"Product Protection",body:"Packaging tailored to your product's handling, transit, and storage needs."},
-  { title:"Scalable Solutions", body:"Packaging that adapts as your business grows."},
-  { title:"One-Point Coordination", body:"One partner managing your packaging, vendors, and production."}
-]
-
-export function WhyChooseUs() {
+export function WhyChooseUs({ image: customImage, content: saved }: { image?: string; content?: Partial<WhyChooseUsContent> | null }) {
+  const content = { ...DEFAULT_WHY_CHOOSE_US_CONTENT, ...saved };
+  const FEATURES = content.cards;
+  const image = customImage || DEFAULT_WHY_CHOOSE_IMAGE;
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -65,24 +53,22 @@ export function WhyChooseUs() {
           readable while the bright, box-filled right side of the photo stays visible. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[rgb(40_30_25/.6)] md:hidden" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 hidden bg-[linear-gradient(90deg,rgb(40_30_25/.74)_0%,rgb(40_30_25/.52)_52%,rgb(40_30_25/.1)_100%)] md:block" />
-      {/* Soft edges into the marquee above and the industries section below. */}
+      {/* Soft edge into the marquee above. */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-cocoa-umber to-transparent md:h-32" />
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#322a24] to-transparent md:h-32" />
 
       <div className="roofer-container relative">
-        <div className="max-w-[940px] [text-shadow:0_1px_18px_rgb(40_30_25/.45)] xl:ml-[clamp(0px,6vw,140px)]">
+        <div className={`[text-shadow:0_1px_18px_rgb(40_30_25/.45)] ${image ? "" : "max-w-[940px] xl:ml-[clamp(0px,6vw,140px)]"}`}>
           <motion.p {...rise(0)} className="mb-5 flex items-center gap-4 text-[12px] font-medium tracking-[.2em] text-[#d4b06c] md:mb-6">
             {/* WHY BOX THEORY */}
-            WHAT'S INSIDE THE BOX THEORY 
+            {content.eyebrow}
             <span aria-hidden="true" className="h-px w-16 bg-[#d4b06c]/80 md:w-[72px]" />
           </motion.p>
           <motion.h2 {...rise(0.1)} id="why-choose-title" className="max-w-[780px] font-display text-[clamp(24px,3vw,42px)] font-semibold leading-[1.25] tracking-[-.02em]">
-            Thinking Outside the <span className="text-[#d4b06c]">Box </span> 
+            {content.heading} <span className="text-[#d4b06c]">{content.headingAccent}</span>
           </motion.h2>
-          <p>
-                from product research to prototyping and delivery, we bring every packaging detail together.</p>
+          <p>{content.intro}</p>
 
-          <ul className="mt-9 grid gap-3.5 min-[640px]:grid-cols-2 lg:grid-cols-3 lg:gap-[18px] md:mt-11">
+          <ul className={`mt-9 grid auto-rows-fr gap-3.5 min-[640px]:grid-cols-2 lg:gap-[18px] md:mt-11 ${image ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
             {FEATURES.map((item, index) => (
               <motion.li
                 key={item.title}
@@ -117,6 +103,16 @@ export function WhyChooseUs() {
                 <p className="relative mt-3 text-[13.5px] leading-[1.6] text-gold-lightest/80">{item.body}</p>
               </motion.li>
             ))}
+            {/* Seventh card: the admin-chosen picture. Its image is absolutely positioned, so it never stretches the
+                rows; on wide screens it spans exactly the height of the two card rows beside it. */}
+            {image && (
+              <motion.li
+                {...rise(0.3)}
+                className="relative min-h-[240px] overflow-hidden rounded-[4px] border border-gold-lightest/30 shadow-[0_18px_40px_-26px_rgb(20_14_10/.7)] min-[640px]:col-span-2 lg:col-span-1 lg:col-start-4 lg:row-span-2 lg:row-start-1 lg:min-h-0"
+              >
+                <Image src={image} alt="" fill sizes="(min-width: 1024px) 25vw, 100vw" quality={80} className="object-cover" />
+              </motion.li>
+            )}
           </ul>
         </div>
       </div>

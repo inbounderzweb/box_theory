@@ -30,6 +30,7 @@ const NAV_ICONS: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement
   banner: ImageIcon,
   industries: LeafIcon,
   products: ImageIcon,
+  section: ImageIcon,
   settings: GearIcon,
 };
 

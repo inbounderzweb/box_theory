@@ -6,7 +6,7 @@ import { cloudinaryThumbnail } from "@/lib/cloudinary-url";
 import type { MediaItem } from "@/types/media";
 import type { MediaUsage } from "@/services/media.service";
 
-const USAGE_LABELS = { blog: "Blog", testimonial: "Testimonial", industry: "Industry", product: "Featured product" } as const;
+const USAGE_LABELS = { blog: "Blog", testimonial: "Testimonial", industry: "Industry", product: "Featured product", section: "Website section" } as const;
 
 export function MediaDetailModal({
   media,

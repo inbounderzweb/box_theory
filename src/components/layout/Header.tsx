@@ -151,7 +151,6 @@ export function Header() {
           ))}
         </nav>
         <div className={styles.actions}>
-          <Link className={styles.enquire} href="/#product-enquiry">Let’s talk <span aria-hidden="true">↗</span></Link>
           <button ref={trigger} type="button" className={styles.menuTrigger} onClick={openMenu} aria-haspopup="dialog" aria-expanded={expanded} aria-controls="box-navigation" aria-label="Open menu">
             <svg className={styles.hamburger} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
               <path d="M4 6h16M4 12h16M4 18h16" />
