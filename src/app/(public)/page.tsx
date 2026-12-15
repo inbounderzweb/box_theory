@@ -52,8 +52,8 @@ export default async function Page() {
           </h1>
           <p className="roofer-hero-copy">{c["hero.copy"]}</p>
           <div className="roofer-actions">
-            <a className="roofer-button" href="#product-enquiry">{c["hero.primary"]} <span aria-hidden="true">↗</span></a>
-            <a className="roofer-text-link" href="#services">{c["hero.secondary"]} <span aria-hidden="true">↗</span></a></div>
+            <a className="roofer-button" href={c["hero.primaryLink"]}>{c["hero.primary"]} <span aria-hidden="true">↗</span></a>
+            <a className="roofer-text-link" href={c["hero.secondaryLink"]}>{c["hero.secondary"]} <span aria-hidden="true">↗</span></a></div>
           <div className="roofer-hero-note"><span className="roofer-note-icon"><BoxIcon /></span><p>{c["hero.noteTitle"]}<small>{c["hero.noteSub"]}</small></p></div>
         </div>
         {/* <div className="roofer-hero-caption" aria-hidden="true">THOUGHTFULLY DESIGNED. EXPERTLY DELIVERED.</div> */}

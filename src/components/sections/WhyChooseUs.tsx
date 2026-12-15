@@ -57,7 +57,7 @@ function BoxShowcase({ image }: { image: string }) {
       className="relative z-0 order-first min-h-[300px] sm:min-h-[380px] lg:order-none lg:-ml-[10%] lg:min-h-0"
     >
       <div className="absolute inset-[4%]">
-        <FadeImage src={image} alt="" fill sizes="(min-width: 1024px) 32vw, 100vw" quality={85} className="object-contain drop-shadow-[0_26px_26px_rgb(74_56_49/.22)]" />
+        <FadeImage src={image} alt="" fill sizes="(min-width: 1024px) 32vw, 100vw" quality={80} className="object-contain drop-shadow-[0_26px_26px_rgb(74_56_49/.22)]" />
       </div>
     </motion.div>
   );

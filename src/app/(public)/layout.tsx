@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 
 import { SITE } from "@/lib/content";
 
@@ -10,19 +10,12 @@ import { getSiteInfo } from "@/services/site-content.service";
 
 import "./globals.css";
 
-/** Geometric grotesk used for all display type — hero, section headings. */
+/** The one brand typeface, used for every piece of text on the public site: headings, body, buttons and forms. */
 const archivo = Archivo({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-archivo",
-});
-
-/** Body/UI face. */
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter",
 });
 
 export const metadata: Metadata = {
@@ -92,7 +85,7 @@ export default async function PublicLayout({
   return (
     <SiteInfoProvider value={site}>
     <div
-      className={`${archivo.variable} ${inter.variable} min-h-screen font-sans antialiased`}
+      className={`${archivo.variable} min-h-screen font-sans antialiased`}
       style={{
         background: "#ffffff",
       }}

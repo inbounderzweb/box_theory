@@ -49,6 +49,8 @@ export const CONTENT_PAGES: ContentPage[] = [
           area("hero.copy", "Intro text", "Intelligent packaging for ambitious brands. We bring design, sourcing, and manufacturing together — so you can focus on what’s inside."),
           text("hero.primary", "Main button", "Let’s Find The Right Packaging Solution!"),
           text("hero.secondary", "Second link", "Explore Our Services"),
+          text("hero.secondaryLink", "Second link goes to", "/services", "A page on this site such as /services or /contact, or a full https:// address."),
+          text("hero.primaryLink", "Main button goes to", "#product-enquiry", "#product-enquiry scrolls to the enquiry form on this page."),
           text("hero.noteTitle", "Note under the buttons", "One partner. Every detail."),
           text("hero.noteSub", "Smaller note line", "Serving India, GCC & international markets"),
         ],
