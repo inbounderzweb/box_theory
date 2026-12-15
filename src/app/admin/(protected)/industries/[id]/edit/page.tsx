@@ -20,7 +20,7 @@ export default async function EditIndustryPage({ params }: { params: Promise<{ i
       <IndustryForm
         action={saveIndustryAction.bind(null, id)}
         submitLabel="Save Changes"
-        defaultValues={{ name: industry.name, description: industry.description, isActive: industry.isActive, picture }}
+        defaultValues={{ name: industry.name, description: industry.description, link: industry.link ?? "", isActive: industry.isActive, picture }}
       />
     </div>
   );

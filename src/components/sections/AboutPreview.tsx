@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 
 import { Reveal } from "@/components/animations/Reveal";
 import { Button } from "@/components/ui/Button";
@@ -9,7 +9,7 @@ export function AboutPreview() {
   return (
     <section className="grid bg-ivory lg:grid-cols-2">
       <div className="relative h-[360px] lg:h-auto">
-        <Image
+        <FadeImage
           src={ABOUT_PREVIEW.image}
           alt={ABOUT_PREVIEW.imageAlt}
           fill

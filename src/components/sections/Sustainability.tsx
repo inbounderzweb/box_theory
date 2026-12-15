@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 
 import { Reveal } from "@/components/animations/Reveal";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -19,7 +19,7 @@ export function Sustainability() {
       </Reveal>
 
       <div className="relative h-[360px] lg:order-1 lg:h-auto">
-        <Image
+        <FadeImage
           src={SUSTAINABILITY.image}
           alt={SUSTAINABILITY.imageAlt}
           fill

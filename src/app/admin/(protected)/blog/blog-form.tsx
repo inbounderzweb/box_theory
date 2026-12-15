@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CONTENT_STATUSES } from "@/lib/constants";
 import { slugify } from "@/lib/utils";
 import { RichTextEditor } from "@/components/admin/rich-text-editor";
+import { SIZES } from "@/config/image-specs";
 import { MediaPicker } from "@/components/admin/media-picker";
 import type { MediaItem } from "@/types/media";
 import type { BlogFormState } from "./actions";
@@ -224,6 +225,7 @@ export function BlogForm({
             name="featuredImage"
             label="Featured Image"
             folder="blog"
+            recommended={SIZES.wide}
             initial={defaultValues?.featuredImage ?? null}
           />
           {errors?.featuredImage && <p className="mt-2 text-sm text-red-600">{errors.featuredImage[0]}</p>}

@@ -1,10 +1,10 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 import Link from "next/link";
 
 import { PageBanner } from "@/components/sections/PageBanner";
-import { SERVICES, SITE, WHY_ITEMS } from "@/lib/content";
+import { WHY_ITEMS } from "@/lib/content";
+import { getServices, getSiteInfo } from "@/services/site-content.service";
 import type { ServiceDetail } from "@/lib/types";
-import { SERVICE_IMAGES } from "@/lib/service-images";
 
 const ICON = "m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12v9M12 12 4 7.5";
 
@@ -14,8 +14,11 @@ function Icon({ path, className = "size-6" }: { path: string; className?: string
 
 const H3 = "relative pb-4 font-display text-[20px] font-semibold uppercase tracking-wide after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-10 after:bg-gold-medium";
 
-export function ServiceDetailView({ service, bannerTitle, crumbs }: { service: ServiceDetail; bannerTitle?: string; crumbs: { label: string; href?: string }[] }) {
-  const photo = SERVICE_IMAGES[service.slug] ?? SERVICE_IMAGES.default;
+/** `service` only picks which service to show; its text and picture come from Page Content → Services. */
+export async function ServiceDetailView({ service: pick, bannerTitle, crumbs }: { service: Pick<ServiceDetail, "slug">; bannerTitle?: string; crumbs: { label: string; href?: string }[] }) {
+  const [{ services: SERVICES, images }, SITE] = await Promise.all([getServices(), getSiteInfo()]);
+  const service = SERVICES.find(item => item.slug === pick.slug) ?? SERVICES[0];
+  const photo = images[service.slug] ?? images[SERVICES[0].slug];
 
   return (
     <div className="bg-white text-cocoa-umber">
@@ -49,7 +52,7 @@ export function ServiceDetailView({ service, bannerTitle, crumbs }: { service: S
 
         <div className="order-1 min-w-0 lg:order-2">
           <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-gold-lightest">
-            <Image src={photo} alt={service.title} fill priority sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover" />
+            <FadeImage src={photo} alt={service.title} fill priority sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover" />
           </div>
 
           <section aria-labelledby="desc-title" className="mt-12 grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
@@ -58,7 +61,7 @@ export function ServiceDetailView({ service, bannerTitle, crumbs }: { service: S
               <p className="mt-6 text-[16px] leading-[1.85] text-cocoa-light">{service.heroDescription}</p>
             </div>
             <div className="relative mx-auto aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-xl md:max-w-none">
-              <Image src="/images/industries/retail-ecommerce.jpg" alt="" fill sizes="(max-width: 768px) 80vw, 28vw" className="object-cover" />
+              <FadeImage src="/images/industries/retail-ecommerce.jpg" alt="" fill sizes="(max-width: 768px) 80vw, 28vw" className="object-cover" />
             </div>
           </section>
 

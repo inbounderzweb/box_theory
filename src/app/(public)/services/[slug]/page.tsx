@@ -5,13 +5,14 @@ import { ServiceDetailView } from "@/components/sections/ServiceDetailView";
 import { buildMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { SERVICES } from "@/lib/content";
+import { getServices } from "@/services/site-content.service";
 
 export function generateStaticParams() {
   return SERVICES.map((service) => ({ slug: service.slug }));
 }
 
-function getService(slug: string) {
-  return SERVICES.find((service) => service.slug === slug);
+async function getService(slug: string) {
+  return (await getServices()).services.find((service) => service.slug === slug);
 }
 
 export async function generateMetadata({
@@ -20,7 +21,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getService(slug);
+  const service = await getService(slug);
   if (!service) return {};
 
   return buildMetadata(
@@ -31,7 +32,7 @@ export async function generateMetadata({
 
 export default async function ServiceDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const service = getService(slug);
+  const service = await getService(slug);
 
   if (!service) {
     redirect("/");

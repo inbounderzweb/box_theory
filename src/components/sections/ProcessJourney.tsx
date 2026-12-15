@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
-import { PROCESS_STEPS } from "@/lib/content";
+import { PROCESS_STEPS as STEP_DEFAULTS } from "@/lib/content";
 import styles from "./ProcessJourney.module.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -14,7 +14,8 @@ function Arrow({ next = false }: { next?: boolean }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={next ? "M5 12h14m-5-5 5 5-5 5" : "M6 18 18 6M6 6h12v12"} /></svg>;
 }
 
-export function ProcessJourney() {
+export function ProcessJourney({ content: c }: { content: Record<string, string> }) {
+  const PROCESS_STEPS = STEP_DEFAULTS.map((step, i) => ({ ...step, title: c[`process.s${i + 1}.title`], description: c[`process.s${i + 1}.body`] }));
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -51,10 +52,8 @@ export function ProcessJourney() {
           transition={{ duration: reduceMotion ? 0 : 0.7, ease: EASE }}
         >
           <div>
-            <p className={styles.eyebrow}><span aria-hidden="true" />OPERATING PROCESS</p>
-            <h2 id="process-title" className={styles.title}>Boxing It , 
-              {/* <br /> */}
-            <span> Step by Step.</span></h2>
+            <p className={styles.eyebrow}><span aria-hidden="true" />{c["process.eyebrow"]}</p>
+            <h2 id="process-title" className={styles.title}>{c["process.title"]}<span> {c["process.accent"]}</span></h2>
           </div>
           {/* <div className={styles.intro}>
             <p>A streamlined process to bring your packaging vision to life.</p>

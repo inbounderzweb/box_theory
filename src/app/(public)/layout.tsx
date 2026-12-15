@@ -5,6 +5,8 @@ import { SITE } from "@/lib/content";
 
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { SiteInfoProvider } from "@/components/common/site-info";
+import { getSiteInfo } from "@/services/site-content.service";
 
 import "./globals.css";
 
@@ -81,12 +83,14 @@ export const viewport: Viewport = {
 // routes), and the marketing header/footer live here instead of the shared
 // root layout, so admin pages never inherit this site's fonts, tokens, or
 // chrome. See src/app/layout.tsx for why the split works.
-export default function PublicLayout({
+export default async function PublicLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const site = await getSiteInfo();
   return (
+    <SiteInfoProvider value={site}>
     <div
       className={`${archivo.variable} ${inter.variable} min-h-screen font-sans antialiased`}
       style={{
@@ -95,7 +99,8 @@ export default function PublicLayout({
     >
       <Header />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer site={site} />
     </div>
+    </SiteInfoProvider>
   );
 }

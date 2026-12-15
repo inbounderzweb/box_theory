@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { SIZES } from "@/config/image-specs";
 import { MediaPicker } from "@/components/admin/media-picker";
 import type { MediaItem } from "@/types/media";
 import type { FeaturedProductFormState } from "./actions";
@@ -27,7 +28,7 @@ export function FeaturedProductForm({
 
       <div className="flex flex-col gap-2">
         <MediaPicker name="mediaId" label="Picture" folder="featured-products" initial={defaultValues?.picture ?? null} removable={false}
-          hint="JPG, PNG, WEBP or AVIF — up to 2 MB. Recommended size: 1000 × 900 px, or 1500 × 1000 px for the floating product style." />
+          recommended={SIZES.product} />
         {state?.errors?.image && <p role="alert" className="text-sm text-red-600">{state.errors.image[0]}</p>}
       </div>
 

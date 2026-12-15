@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { SIZES } from "@/config/image-specs";
 import { MediaPicker } from "@/components/admin/media-picker";
 import type { MediaItem } from "@/types/media";
 import type { WhyChooseUsContent } from "@/config/why-choose-us";
@@ -48,7 +49,8 @@ export function WhyChooseUsForm({ content, picture }: { content: WhyChooseUsCont
         label="Picture card (7th card)"
         folder="sections"
         initial={picture}
-        hint="JPG, PNG, WEBP or AVIF — up to 2 MB. Recommended size: 1200 × 1500 px (portrait). Remove it to go back to the default picture."
+        recommended={SIZES.card}
+        hint="Remove it to go back to the default picture."
       />
 
       {state?.message && <p role="alert" className="text-sm text-red-600">{state.message}</p>}

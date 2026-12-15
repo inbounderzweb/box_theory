@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { SIZES } from "@/config/image-specs";
 import { MediaPicker } from "@/components/admin/media-picker";
 import type { MediaItem } from "@/types/media";
 import type { IndustryFormState } from "./actions";
@@ -11,7 +12,7 @@ export function IndustryForm({
   submitLabel,
 }: {
   action: (state: IndustryFormState, formData: FormData) => Promise<IndustryFormState>;
-  defaultValues?: { name: string; description: string; isActive: boolean; picture?: MediaItem | null };
+  defaultValues?: { name: string; description: string; link: string; isActive: boolean; picture?: MediaItem | null };
   submitLabel: string;
 }) {
   const [state, formAction, pending] = useActionState(action, undefined);
@@ -31,9 +32,16 @@ export function IndustryForm({
         {state?.errors?.description && <p className="text-sm text-red-600">{state.errors.description[0]}</p>}
       </div>
 
+      <div className="flex flex-col gap-1">
+        <label htmlFor="link" className="text-sm font-medium">Arrow link (optional)</label>
+        <input id="link" name="link" maxLength={300} placeholder="/products or https://…" defaultValue={values?.link} className="rounded border border-neutral-300 px-3 py-2 text-sm" />
+        <p className="text-xs text-neutral-500">Where the arrow beside this industry on the home page goes. Use a page on this site (like /products or /contact) or a full address. Leave empty for no link.</p>
+        {state?.errors?.link && <p className="text-sm text-red-600">{state.errors.link[0]}</p>}
+      </div>
+
       <div className="flex flex-col gap-2">
         <MediaPicker name="mediaId" label="Picture" folder="industries" initial={defaultValues?.picture ?? null} removable={false}
-          hint="JPG, PNG, WEBP or AVIF — up to 2 MB. Recommended size: 1300 × 1100 px. Keep the subject in the centre, because the sides are cropped on mobile." />
+          recommended={SIZES.industry} hint="The sides are cropped on mobile, so keep the subject in the middle." />
         {state?.errors?.image && <p role="alert" className="text-sm text-red-600">{state.errors.image[0]}</p>}
       </div>
 

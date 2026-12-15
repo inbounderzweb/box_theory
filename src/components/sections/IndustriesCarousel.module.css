@@ -18,6 +18,15 @@
 .sectorList { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; margin-top: 25px; }
 .sector { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 62px; padding: 13px 8px; text-align: left; border-bottom: 1px solid #f1ebdf24; position: relative; isolation: isolate; cursor: pointer; }
 .sector::before { content: ""; position: absolute; inset: 5px 0; z-index: -1; border-radius: 4px; background: #d7c29f; opacity: 0; transform: scaleX(.93); transform-origin: left; transition: opacity .35s, transform .5s cubic-bezier(.22, 1, .36, 1); }
+.sectorItem { position: relative; }
+.sectorLink { position: absolute; right: 8px; top: 50%; z-index: 1; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #d9c29b; opacity: 0; transform: translateY(-50%) translate(-3px, 3px); transition: opacity .35s, transform .45s, color .35s, background .3s; }
+.sectorLink svg { width: 16px; height: 16px; }
+.sectorItem:hover .sectorLink, .sectorItem[data-active="true"] .sectorLink, .sectorLink:focus-visible { opacity: 1; transform: translateY(-50%); }
+.sectorItem[data-active="true"] .sectorLink { color: #4a3831; }
+.sectorLink:hover { background: #3228241f; }
+.sectorLink:focus-visible { outline: 2px solid #d7c29f; outline-offset: 2px; }
+.captionLink { display: none; }
+@media (max-width: 900px) { .captionLink { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding-block: 6px; color: #fff8e6; font-size: 12px; font-weight: 500; } .captionLink svg { width: 16px; height: 16px; } }
 .sectorNumber { font-size: 8px; font-variant-numeric: tabular-nums; color: #b8a88f; transition: color .35s; }
 .sectorName { font-size: 13px; line-height: 1.5; font-weight: 500; transition: color .35s, transform .45s; }
 .sectorArrow { margin-left: auto; opacity: 0; color: #d9c29b; transform: translate(-3px, 3px); transition: opacity .35s, transform .45s, color .35s; }
@@ -34,6 +43,12 @@
 .directoryFooter p { color: #e3d9c9; font-size: 11px; line-height: 1.8; }
 .directoryFooter p > span { color: #b9ac9b; }
 .mobilePicker { display: none; }
+.caption { position: absolute; bottom: 0; inset-inline: 0; padding: 30px; }
+.captionNumber { font-size: 12px; font-variant-numeric: tabular-nums; color: #f3e9d7; }
+.captionNumber > span { font-size: 10px; color: #ffffffb3; }
+.section .captionTitle { margin-top: 8px; color: #fffaf1; font-family: var(--font-display); font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.13; letter-spacing: -.03em; }
+.caption .description { margin-top: 12px; }
+@media (max-width: 900px) { .caption { padding: 24px 22px; } .section .captionTitle { font-size: clamp(26px, 7vw, 34px); } }
 .preview { grid-column: 1; grid-row: 1; position: relative; isolation: isolate; min-height: 550px; overflow: hidden; border-radius: 10px; background: #665844; border: 1px solid #ffffff17; }
 .imageLayer { position: absolute; inset: 0; z-index: -2; }
 .image { object-fit: cover; }
@@ -135,8 +150,8 @@
   .pickerControls > button:first-of-type { grid-column: 2; }
   .pickerControls > button:last-of-type { grid-column: 3; }
 }
-/* Mobile: the industry dropdown and the "Discuss your packaging" link are hidden; the arrows and autoplay move through industries. */
-@media (max-width: 900px) { .selectWrap, .previewLink { display: none; } }
+/* Mobile: the dropdown, arrows and autoplay move through industries; the name and description sit on the picture. */
+@media (max-width: 900px) { .previewLink { display: none; } }
 @media (prefers-reduced-motion: reduce) {
   .section *, .section *::before, .section *::after { animation: none !important; transition: none !important; }
   .section [data-reveal] { opacity: 1 !important; transform: none !important; }

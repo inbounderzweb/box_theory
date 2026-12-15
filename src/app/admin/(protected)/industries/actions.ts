@@ -12,10 +12,10 @@ import { logAction } from "@/services/audit.service";
 
 export type IndustryFormState =
   | {
-      errors?: { name?: string[]; description?: string[]; image?: string[] };
+      errors?: { name?: string[]; description?: string[]; link?: string[]; image?: string[] };
       message?: string;
       // Echoed back so a failed save does not wipe what was typed.
-      values?: { name: string; description: string; isActive: boolean };
+      values?: { name: string; description: string; link: string; isActive: boolean };
     }
   | undefined;
 
@@ -39,6 +39,7 @@ export async function saveIndustryAction(id: string | null, _prev: IndustryFormS
   const values = {
     name: String(formData.get("name") ?? ""),
     description: String(formData.get("description") ?? ""),
+    link: String(formData.get("link") ?? ""),
     isActive: formData.get("isActive") === "on",
   };
   const validated = industryInputSchema.safeParse(values);

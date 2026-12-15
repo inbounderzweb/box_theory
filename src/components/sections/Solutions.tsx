@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 import Link from "next/link";
 
 import { Reveal, StaggerGroup, StaggerItem } from "@/components/animations/Reveal";
@@ -23,7 +23,7 @@ export function Solutions() {
             <StaggerItem as="li" key={solution.id} className="group">
               <Link href="/services" className="flex flex-col gap-5">
                 <div className="relative aspect-[4/5] w-full overflow-hidden">
-                  <Image
+                  <FadeImage
                     src={solution.image}
                     alt=""
                     fill

@@ -6,7 +6,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
 import { BrandMark } from "@/components/layout/BrandMark";
-import { NAV_CTA, NAV_ITEMS, SITE } from "@/lib/content";
+import { NAV_CTA, NAV_ITEMS } from "@/lib/content";
+import { useSiteInfo } from "@/components/common/site-info";
 
 type MobileNavProps = {
   open: boolean;
@@ -18,6 +19,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const ORIGIN = "calc(100% - 46px) 46px";
 
 export function MobileNav({ open, onClose }: MobileNavProps) {
+  const site = useSiteInfo();
   const pathname = usePathname();
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -120,11 +122,11 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               {NAV_CTA.label} <span aria-hidden>→</span>
             </Link>
             <div className="flex flex-col gap-1 text-center text-[14px] text-ivory/70 sm:flex-row sm:justify-center sm:gap-6">
-              <a href={`tel:${SITE.phoneHref}`} className="py-1 hover:text-gold-light">
-                {SITE.phone}
+              <a href={`tel:${site.phoneHref}`} className="py-1 hover:text-gold-light">
+                {site.phone}
               </a>
-              <a href={`mailto:${SITE.email}`} className="py-1 hover:text-gold-light">
-                {SITE.email}
+              <a href={`mailto:${site.email}`} className="py-1 hover:text-gold-light">
+                {site.email}
               </a>
             </div>
           </motion.div>

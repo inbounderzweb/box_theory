@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { SITE } from "@/lib/content";
@@ -82,7 +82,8 @@ function LineIcon({ path }: { path: string }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.35" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>;
 }
 
-export function IndustriesDirectory() {
+export function IndustriesDirectory({ content: c }: { content: Record<string, string> }) {
+  const considerations = CONSIDERATIONS.map((item, i) => ({ ...item, title: c[`corrugated.c${i + 1}.title`], body: c[`corrugated.c${i + 1}.body`] }));
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -98,7 +99,7 @@ export function IndustriesDirectory() {
     window.addEventListener("resize", update);
     return () => { ro.disconnect(); window.removeEventListener("resize", update); };
   }, []);
-  const selected = CONSIDERATIONS[active];
+  const selected = considerations[active];
   const quoteHref = `mailto:${SITE.email}?subject=${encodeURIComponent("Custom corrugated packaging enquiry")}&body=${encodeURIComponent("Hello Box Theory,\n\nI would like to discuss corrugated packaging for my product.\n\nProduct:\nDimensions (length × width × height):\nEstimated quantity:\nPrint requirements:\nDelivery location:\n\nThank you.")}`;
 
   return (
@@ -113,12 +114,12 @@ export function IndustriesDirectory() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: reduceMotion ? 0 : 0.8, ease: EASE }}
           >
-            <p className={styles.eyebrow}><span aria-hidden="true" /> CUSTOM SOLUTIONS</p>
-            <h2 id="industries-directory-title" className={styles.title}>Before They See What's Inside,<span>They See the Box.</span></h2>
-            <p className={styles.lead}>How often have you picked up a product because its packaging caught your eye, on a store shelf or while scrolling online? That's the power of a first impression.</p>
+            <p className={styles.eyebrow}><span aria-hidden="true" /> {c["corrugated.eyebrow"]}</p>
+            <h2 id="industries-directory-title" className={styles.title}>{c["corrugated.title1"]}<span>{c["corrugated.title2"]}</span></h2>
+            <p className={styles.lead}>{c["corrugated.lead"]}</p>
             {/* <p className={styles.supporting}>From sourcing to manufacturing coordination, we bring your requirements and the right production partners together.</p> */}
             <div className={styles.considerations} role="group" aria-label="Explore your carton options">
-              {CONSIDERATIONS.map((item, index) => <button key={item.id} type="button" className={styles.consideration} onClick={() => setActive(index)} aria-pressed={index === active} aria-controls="carton-detail">
+              {considerations.map((item, index) => <button key={item.id} type="button" className={styles.consideration} onClick={() => setActive(index)} aria-pressed={index === active} aria-controls="carton-detail">
                 <span className={styles.optionIcon}><LineIcon path={item.icon} /></span><span><strong>{item.title}</strong><small>{item.body}</small></span><span className={styles.optionArrow}><Arrow /></span>
               </button>)}
             </div>
@@ -136,7 +137,7 @@ export function IndustriesDirectory() {
             <div className={styles.board} data-consideration={selected.id}>
               <div className={styles.productStage}>
                 <motion.div className={styles.product} animate={{ rotate: reduceMotion ? 0 : [-6, -2, 2][active], y: reduceMotion ? 0 : [0, -5, 0][active] }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: EASE }}>
-                  <Image src="/images/hero_section/box_png.png" alt="Custom kraft corrugated shipping carton with Box Theory branding" fill sizes="(max-width: 900px) 90vw, 50vw" className={styles.productImage} />
+                  <FadeImage src={c["corrugated.image"]} alt="Custom kraft corrugated shipping carton with Box Theory branding" fill sizes="(max-width: 900px) 90vw, 50vw" className={styles.productImage} />
                 </motion.div>
               </div>
             </div>

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { CONTENT_STATUSES } from "@/lib/constants";
+import { SIZES } from "@/config/image-specs";
 import { MediaPicker } from "@/components/admin/media-picker";
 import type { MediaItem } from "@/types/media";
 import type { TestimonialFormState } from "./actions";
@@ -44,7 +45,7 @@ export function TestimonialForm({
       <Field label="Designation" name="authorRole" defaultValue={defaultValues?.authorRole} />
       <Field label="Company" name="company" defaultValue={defaultValues?.company} />
 
-      <MediaPicker name="image" label="Photo" folder="testimonials" initial={defaultValues?.image ?? null} />
+      <MediaPicker name="image" label="Photo" folder="testimonials" recommended={SIZES.person} initial={defaultValues?.image ?? null} />
 
       <div className="flex flex-col gap-1">
         <label htmlFor="quote" className="text-sm font-medium">

@@ -13,7 +13,7 @@ export const DEFAULT_WHY_CHOOSE_US_CONTENT: WhyChooseUsContent = {
   eyebrow: "WHAT'S INSIDE THE BOX THEORY",
   heading: "Thinking Outside the",
   headingAccent: "Box",
-  intro: "from product research to prototyping and delivery, we bring every packaging detail together.",
+  intro: "From product research to prototyping and delivery, we bring every packaging detail together.",
   cards: [
     { title: "Packaging Consultancy", body: "In-depth product briefings and competitor research to find the right packaging for your product." },
     { title: "Smart Sourcing.", body: "The right materials and manufacturing partners at the right cost." },

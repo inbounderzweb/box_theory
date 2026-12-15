@@ -2,7 +2,7 @@ import "server-only";
 import { connectToDatabase } from "@/lib/mongodb";
 import { Industry } from "@/models/Industry";
 
-export type IndustryInput = { name: string; description: string; isActive: boolean };
+export type IndustryInput = { name: string; description: string; link: string; isActive: boolean };
 
 const SORT = { displayOrder: 1, createdAt: 1 } as const;
 

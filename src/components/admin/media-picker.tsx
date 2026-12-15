@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { IMAGE_FORMATS, IMAGE_MAX } from "@/config/image-specs";
 import { MediaUploadForm } from "@/components/admin/media-upload-form";
 import { cloudinaryThumbnail } from "@/lib/cloudinary-url";
 import type { MediaItem } from "@/types/media";
@@ -11,6 +12,7 @@ export function MediaPicker({
   initial = null,
   folder = "general",
   hint,
+  recommended,
   removable = true,
 }: {
   name: string;
@@ -18,6 +20,8 @@ export function MediaPicker({
   initial?: MediaItem | null;
   folder?: string;
   hint?: string;
+  /** Best size for this spot, for example "1600 × 900 px (landscape)". Shown to whoever is uploading. */
+  recommended?: string;
   removable?: boolean;
 }) {
   const [selected, setSelected] = useState<MediaItem | null>(initial);
@@ -26,6 +30,7 @@ export function MediaPicker({
   return (
     <div className="flex flex-col gap-2">
       <span className="text-sm font-medium text-neutral-700">{label}</span>
+      {recommended && <SizeGuide recommended={recommended} />}
       {hint && <p className="text-xs text-neutral-500">{hint}</p>}
       <input type="hidden" name={name} value={selected?._id ?? ""} />
 
@@ -39,6 +44,9 @@ export function MediaPicker({
           />
           <div className="flex flex-col gap-2">
             <p className="text-sm text-neutral-600">{selected.filename}</p>
+            {selected.width && selected.height && (
+              <p className="text-xs text-neutral-500">{selected.width} × {selected.height} px{selected.bytes ? ` · ${selected.bytes < 1048576 ? `${Math.max(1, Math.round(selected.bytes / 1024))} KB` : `${(selected.bytes / 1048576).toFixed(1)} MB`}` : ""}</p>
+            )}
             <div className="flex gap-3">
               <button
                 type="button"
@@ -68,6 +76,7 @@ export function MediaPicker({
       {isOpen && (
         <MediaPickerModal
           folder={folder}
+          recommended={recommended}
           current={selected}
           onClose={() => setIsOpen(false)}
           onSelect={(media) => {
@@ -80,14 +89,26 @@ export function MediaPicker({
   );
 }
 
+/** The upload rules in plain words: best size, accepted files and the size limit. */
+function SizeGuide({ recommended }: { recommended: string }) {
+  return (
+    <div className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900">
+      <p><strong>Best size:</strong> {recommended}</p>
+      <p><strong>File:</strong> {IMAGE_FORMATS} · up to {IMAGE_MAX}</p>
+    </div>
+  );
+}
+
 /** One window to upload a new picture or pick one that was uploaded before. */
 export function MediaPickerModal({
   folder,
+  recommended,
   current = null,
   onClose,
   onSelect,
 }: {
   folder: string;
+  recommended?: string;
   current?: MediaItem | null;
   onClose: () => void;
   onSelect: (media: MediaItem) => void;
@@ -162,6 +183,8 @@ export function MediaPickerModal({
             placeholder="Search your pictures…"
             className="rounded-lg border border-neutral-300 px-3 py-2 text-sm"
           />
+
+          {recommended && <SizeGuide recommended={recommended} />}
 
           <MediaUploadForm
             folder={folder}

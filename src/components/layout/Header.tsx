@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type CSSProperties, type KeyboardEvent, useCallback, useEffect, useRef, useState } from "react";
-import { NAV_ITEMS, SITE } from "@/lib/content";
+import { NAV_ITEMS } from "@/lib/content";
+import { useSiteInfo } from "@/components/common/site-info";
 import styles from "./Header.module.css";
 
 function Parcel() {
@@ -50,6 +51,7 @@ function containFocus(event: KeyboardEvent<HTMLDialogElement>) {
 }
 
 export function Header() {
+  const site = useSiteInfo();
   const pathname = usePathname();
   const [expanded, setExpanded] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -184,7 +186,7 @@ export function Header() {
                   <Link href="/#product-enquiry" className={styles.featureCta} onClick={closeMenu}>Let’s build something <span aria-hidden="true">↗</span></Link>
                 </aside>
               </div>
-              <div className={styles.menuFooter}><a href={`mailto:${SITE.email}`}>{SITE.email} <span aria-hidden="true">↗</span></a><p>INDIA <span>·</span> GCC <span>·</span> BEYOND</p><span className={styles.handlingMark} aria-hidden="true">↑↑ &nbsp; HANDLE WITH IDEAS</span></div>
+              <div className={styles.menuFooter}><a href={`mailto:${site.email}`}>{site.email} <span aria-hidden="true">↗</span></a><p>INDIA <span>·</span> GCC <span>·</span> BEYOND</p><span className={styles.handlingMark} aria-hidden="true">↑↑ &nbsp; HANDLE WITH IDEAS</span></div>
             </div>
             <div className={`${styles.flap} ${styles.flapLeft}`} aria-hidden="true" />
             <div className={`${styles.flap} ${styles.flapRight}`} aria-hidden="true" />

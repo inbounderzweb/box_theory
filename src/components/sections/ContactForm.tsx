@@ -1,7 +1,8 @@
 "use client";
 
 import { type FormEvent } from "react";
-import { CONTACT_PAGE, SITE } from "@/lib/content";
+import { CONTACT_PAGE } from "@/lib/content";
+import { useSiteInfo } from "@/components/common/site-info";
 
 const F = CONTACT_PAGE.form;
 const FIELD = "w-full rounded-md border border-gold-light bg-white px-4 py-3 text-[15px] text-cocoa-umber outline-none transition placeholder:text-cocoa-muted focus:border-gold-medium focus:ring-2 focus:ring-gold-medium/30";
@@ -9,6 +10,7 @@ const LABEL = "mb-2 block text-[13px] font-semibold";
 
 /** There is no enquiry backend yet, so submitting opens the visitor's mail app with the details filled in. */
 export function ContactForm() {
+  const site = useSiteInfo();
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const d = new FormData(event.currentTarget);
@@ -16,7 +18,7 @@ export function ContactForm() {
       `Name: ${d.get("name")}`, `Company: ${d.get("company") || "-"}`, `Email: ${d.get("email")}`, `Phone: ${d.get("phone") || "-"}`,
       `Packaging requirement: ${d.get("requirement") || "-"}`, `Estimated quantity: ${d.get("quantity") || "-"}`, "", `${d.get("message") || ""}`,
     ];
-    window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent("Packaging project enquiry")}&body=${encodeURIComponent(lines.join("\n"))}`;
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Packaging project enquiry")}&body=${encodeURIComponent(lines.join("\n"))}`;
   }
 
   return (

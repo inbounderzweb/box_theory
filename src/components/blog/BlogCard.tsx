@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -44,7 +44,7 @@ export function BlogCard({
       {/* The image link duplicates the title link, so keep it out of the tab order and accessibility tree. */}
       <Link href={href} tabIndex={-1} aria-hidden className="relative block overflow-hidden bg-gold-lightest">
         {image ? (
-          <Image
+          <FadeImage
             src={image.src}
             alt={image.alt}
             width={800}

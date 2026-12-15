@@ -15,6 +15,7 @@ export const adminNavigation: AdminNavItem[] = [
   { label: "Media", href: "/admin/media", resource: "media" },
   { label: "Industries", href: "/admin/industries", resource: "settings", icon: "industries" },
   { label: "Featured Products", href: "/admin/featured-products", resource: "settings", icon: "products" },
+  { label: "Page Content", href: "/admin/content", resource: "settings", icon: "section" },
   { label: "Why Choose Us", href: "/admin/why-choose-us", resource: "settings", icon: "section" },
   { label: "Landing Banner", href: "/admin/landing-banner", resource: "settings", icon: "banner" },
   { label: "Settings", href: "/admin/settings", resource: "settings" }

@@ -10,6 +10,8 @@ const industrySchema = new Schema(
       type: new Schema({ url: { type: String, required: true }, publicId: { type: String, required: true } }, { _id: false }),
       default: undefined,
     },
+    // Where the arrow beside the industry on the home page goes: a site path like "/products" or a full URL. Empty = no link.
+    link: { type: String, trim: true, default: "" },
     displayOrder: { type: Number, default: 0 },
     isActive: { type: Boolean, default: true },
   },

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 import { listActiveTestimonials } from "@/services/testimonial.service";
 import { asPopulatedMedia } from "@/types/media";
 import { Container } from "@/components/ui/Container";
@@ -29,7 +29,7 @@ export async function TestimonialsSection() {
                 <blockquote className="text-[15px] leading-[24px] text-espresso">&ldquo;{testimonial.quote}&rdquo;</blockquote>
                 <figcaption className="mt-auto flex items-center gap-3">
                   {image && (
-                    <Image
+                    <FadeImage
                       src={image.secureUrl}
                       alt={image.altText ?? testimonial.authorName}
                       width={40}

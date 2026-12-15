@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { FadeImage } from "@/components/common/FadeImage";
 import Link from "next/link";
 
 import { cn } from "@/lib/utils";
@@ -87,7 +87,7 @@ export function BlogSidebar({
               return (
                 <li key={post.slug} className="flex items-center gap-4">
                   {image ? (
-                    <Image
+                    <FadeImage
                       src={image.secureUrl}
                       alt={image.altText ?? post.title}
                       width={64}

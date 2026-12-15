@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import styles from "./IndustriesCarousel.module.css";
 
-export type IndustryCard = { id: string; name: string; description: string; image?: string };
+export type IndustryCard = { id: string; name: string; description: string; image?: string; link?: string };
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -51,7 +52,7 @@ function Arrow({ direction = "diagonal" }: { direction?: "previous" | "next" | "
  * pauses autoplay where it stands, and reduced motion disables it entirely
  * because that media query removes the animation.
  */
-export function IndustriesCarousel({ cards }: { cards: IndustryCard[] }) {
+export function IndustriesCarousel({ cards, content: c }: { cards: IndustryCard[]; content: Record<string, string> }) {
   const [activeId, setActiveId] = useState(cards[0]?.id ?? "");
   const [hovering, setHovering] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
@@ -95,8 +96,8 @@ export function IndustriesCarousel({ cards }: { cards: IndustryCard[] }) {
           transition={{ duration: reduceMotion ? 0 : 0.8, ease: EASE }}
         >
           <div>
-            <p className={styles.eyebrow}><span aria-hidden="true" />EVERY INDUSTRIES SERVED</p>
-            <h2 id="industries-title" className={styles.title}>Industries We <span>Serve.</span></h2>
+            <p className={styles.eyebrow}><span aria-hidden="true" />{c["industries.eyebrow"]}</p>
+            <h2 id="industries-title" className={styles.title}>{c["industries.heading"]} <span>{c["industries.accent"]}</span></h2>
           </div>
         </motion.div>
 
@@ -117,12 +118,15 @@ export function IndustriesCarousel({ cards }: { cards: IndustryCard[] }) {
           onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setKeyboardFocus(false); }}
         >
           <div className={styles.directory}>
-            <div className={styles.directoryHeading}><h3>Find your industry.</h3><span>{pad(index + 1)} <span>/ {pad(cards.length)}</span></span></div>
+            <div className={styles.directoryHeading}><h3>{c["industries.listTitle"]}</h3><span>{pad(index + 1)} <span>/ {pad(cards.length)}</span></span></div>
             <ul className={styles.sectorList} aria-label="Select an industry">
-              {cards.map((card, i) => <li key={card.id}>
+              {cards.map((card, i) => <li key={card.id} className={styles.sectorItem} data-active={selected.id === card.id}>
                 <button type="button" className={styles.sector} aria-pressed={selected.id === card.id} aria-controls="industry-preview" onClick={() => choose(card.id)}>
-                  <span className={styles.sectorNumber}>{pad(i + 1)}</span><span className={styles.sectorName}>{card.name}</span><span className={styles.sectorArrow}><Arrow /></span>
+                  <span className={styles.sectorNumber}>{pad(i + 1)}</span><span className={styles.sectorName}>{card.name}</span>
+                  {!card.link && <span className={styles.sectorArrow}><Arrow /></span>}
                 </button>
+                {/* The arrow is a real link when an admin has set a destination for this industry. */}
+                {card.link && <Link href={card.link} className={styles.sectorLink} aria-label={`Go to ${card.name}`}><Arrow /></Link>}
               </li>)}
             </ul>
             <div className={styles.mobilePicker}>
@@ -142,6 +146,13 @@ export function IndustriesCarousel({ cards }: { cards: IndustryCard[] }) {
               </motion.div>
             </AnimatePresence>
             <div className={styles.shade} aria-hidden="true" />
+            {/* The picture carries the selected industry's name and description at every screen size. */}
+            <div className={styles.caption}>
+              <span className={styles.captionNumber}>{pad(index + 1)} <span>/ {pad(cards.length)}</span></span>
+              <h3 className={styles.captionTitle}>{selected.name}</h3>
+              {selected.description && <p className={styles.description}>{selected.description}</p>}
+              {selected.link && <Link href={selected.link} className={styles.captionLink}>Learn more<Arrow /></Link>}
+            </div>
             {!reduceMotion && (
               <span className={styles.progress} aria-hidden="true">
                 {/* Re-keyed per industry so every change, manual or automatic, restarts the timer. */}

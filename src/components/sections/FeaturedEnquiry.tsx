@@ -4,6 +4,7 @@ import { startTransition, useActionState, useEffect, useId, useRef, useState } f
 import type { ChangeEvent, DragEvent, FormEvent, ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { SITE } from "@/lib/content";
+import { useSiteInfo } from "@/components/common/site-info";
 import { submitProductEnquiryAction, type ProductEnquiryState } from "@/app/(public)/product-enquiry-actions";
 import styles from "./FeaturedEnquiry.module.css";
 
@@ -46,6 +47,7 @@ function Field({ id, label, required, optional, error, children }: { id: string;
 }
 
 export function FeaturedEnquiry() {
+  const site = useSiteInfo();
   const reduceMotion = useReducedMotion();
   const uid = useId();
   const [state, formAction, pending] = useActionState<ProductEnquiryState, FormData>(submitSafely, undefined);
@@ -130,7 +132,7 @@ export function FeaturedEnquiry() {
             <span className={styles.check} aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m5.5 12.5 4.2 4.2 8.8-9.4" /></svg></span>
             <h4>Thank you, {state.name?.split(" ")[0]}.</h4>
             <p>We&rsquo;ve received your enquiry and will get back to you on the number you shared.</p>
-            <a href={`tel:${SITE.phoneHref}`}>Need us sooner? Call {SITE.phone}</a>
+            <a href={`tel:${site.phoneHref}`}>Need us sooner? Call {site.phone}</a>
           </div>
         ) : (
           <form onSubmit={onSubmit} aria-labelledby={id("title")}>

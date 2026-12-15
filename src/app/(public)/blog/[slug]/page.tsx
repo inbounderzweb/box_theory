@@ -1,5 +1,5 @@
+import { FadeImage } from "@/components/common/FadeImage";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -123,7 +123,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               )}
 
               {image && (
-                <Image
+                <FadeImage
                   src={image.secureUrl}
                   alt={image.altText ?? post.title}
                   width={image.width ?? 1200}
