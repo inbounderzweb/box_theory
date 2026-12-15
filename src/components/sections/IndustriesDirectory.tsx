@@ -136,9 +136,9 @@ export function IndustriesDirectory({ content: c }: { content: Record<string, st
           >
             <div className={styles.board} data-consideration={selected.id}>
               <div className={styles.productStage}>
-                <motion.div className={styles.product} animate={{ rotate: reduceMotion ? 0 : [-6, -2, 2][active], y: reduceMotion ? 0 : [0, -5, 0][active] }} transition={{ duration: reduceMotion ? 0 : 0.85, ease: EASE }}>
+                <div className={styles.product}>
                   <FadeImage src={c["corrugated.image"]} alt="Custom kraft corrugated shipping carton with Box Theory branding" fill sizes="(max-width: 900px) 90vw, 50vw" className={styles.productImage} />
-                </motion.div>
+                </div>
               </div>
             </div>
             <div className={styles.mobileOptions} role="group" aria-label="Explore your carton options">
