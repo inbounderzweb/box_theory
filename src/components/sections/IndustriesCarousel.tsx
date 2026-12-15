@@ -33,12 +33,6 @@ function Icon({ id, className }: { id: string; className?: string }) {
   );
 }
 
-const IMAGE_POSITION: Record<string, string> = {
-  "premium-brands": "center 70%",
-  "d2c-startups": "center 55%",
-  cosmetics: "center 55%",
-};
-
 function Arrow({ direction = "diagonal" }: { direction?: "previous" | "next" | "diagonal" }) {
   const path = direction === "previous" ? "M19 12H5m5-5-5 5 5 5" : direction === "next" ? "M5 12h14m-5-5 5 5-5 5" : "M6 18 18 6M6 6h12v12";
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>;
@@ -142,7 +136,7 @@ export function IndustriesCarousel({ cards, content: c }: { cards: IndustryCard[
           <div id="industry-preview" role="region" aria-label={selected.name} className={styles.preview}>
             <AnimatePresence initial={false}>
               <motion.div key={selected.id} className={styles.imageLayer} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.75, ease: EASE }} aria-hidden="true">
-                {selected.image ? <Image src={selected.image} alt="" fill sizes="(max-width: 900px) calc(100vw - 40px), 55vw" unoptimized={selected.image.endsWith(".svg")} className={styles.image} style={{ objectPosition: IMAGE_POSITION[selected.id] ?? "center" }} /> : <div className={styles.imageFallback}><Icon id={selected.id} /></div>}
+                {selected.image ? <><Image src={selected.image} alt="" fill sizes="(max-width: 900px) calc(100vw - 40px), 55vw" unoptimized={selected.image.endsWith(".svg")} className={styles.imageBackdrop} /><Image src={selected.image} alt="" fill sizes="(max-width: 900px) calc(100vw - 40px), 55vw" unoptimized={selected.image.endsWith(".svg")} className={styles.image} /></> : <div className={styles.imageFallback}><Icon id={selected.id} /></div>}
               </motion.div>
             </AnimatePresence>
             <div className={styles.shade} aria-hidden="true" />
