@@ -1,56 +1,30 @@
-"use client";
-
-import { useId, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 type Item = { label: string; title: string; text: string };
 
+/** Vision and Mission beside the photo stack: both statements on one screen, split by hairlines. */
 export function PurposeTabs({ items, media }: { items: readonly Item[]; media: ReactNode }) {
-  const [active, setActive] = useState(0);
-  const id = useId();
-  const current = items[active];
-
   return (
     <div className="roofer-container">
-      <div className="flex justify-center">
-      <div role="tablist" aria-label="Vision and Mission" className="grid w-full max-w-[420px] grid-cols-2 rounded-full border border-cocoa-umber/20 bg-white p-1 sm:w-auto sm:inline-flex">
-        {items.map((item, i) => (
-          <button
-            key={item.label}
-            type="button"
-            role="tab"
-            id={`${id}-tab-${i}`}
-            aria-selected={i === active}
-            aria-controls={`${id}-panel`}
-            tabIndex={i === active ? 0 : -1}
-            onClick={() => setActive(i)}
-            onKeyDown={e => {
-              if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-                const next = (active + (e.key === "ArrowRight" ? 1 : items.length - 1)) % items.length;
-                setActive(next);
-                document.getElementById(`${id}-tab-${next}`)?.focus();
-              }
-            }}
-            className={`min-h-11 rounded-full px-6 py-2.5 text-[13px] font-semibold uppercase tracking-[.2em] transition sm:px-10 sm:text-[14px] ${
-              i === active ? "bg-cocoa-umber text-gold-lightest" : "text-cocoa-light hover:text-cocoa-umber"
-            }`}
-          >
-            {item.label.replace("Our ", "")}
-          </button>
-        ))}
-      </div>
-
-      </div>
-
-      <div className="mt-10 grid items-center gap-10 md:mt-14 md:gap-14 lg:grid-cols-2">
-        {media}
-        <div key={active} role="tabpanel" id={`${id}-panel`} aria-labelledby={`${id}-tab-${active}`} className="mx-auto w-full max-w-[620px] animate-[fadeIn_.35s_ease] text-center">
-          <p className="mb-5 flex items-center justify-center gap-4 text-[13px] font-semibold uppercase tracking-[.25em] text-gold-medium md:text-[15px]">
-            <span aria-hidden="true" className="h-px w-8 bg-gold-medium/60 sm:w-14" />
-            {current.label}
-            <span aria-hidden="true" className="h-px w-8 bg-gold-medium/60 sm:w-14" />
-          </p>
-          <h2 id="story-title" className="font-display text-[clamp(28px,4vw,48px)] font-semibold leading-[1.12] tracking-[-.03em] text-balance">{current.title}</h2>
-          <p className="mt-5 text-[16px] leading-[1.75] text-cocoa-light md:text-[18px] md:leading-[1.8]">{current.text}</p>
+      <h2 id="story-title" className="sr-only">Our Vision and Mission</h2>
+      <div className="grid items-center gap-12 md:gap-16 lg:grid-cols-2 lg:gap-0">
+        {/* Photo stack on a soft cream disc. */}
+        <div className="relative isolate lg:pr-14">
+          <span aria-hidden="true" className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[88%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_50%_40%,#f5ece0,#f1e7da_60%,transparent_72%)]" />
+          {media}
+        </div>
+        {/* Statements, set off from the photos by a vertical hairline on wide screens. */}
+        <div className="mx-auto w-full max-w-[600px] divide-y divide-cocoa-umber/15 lg:mx-0 lg:max-w-none lg:border-l lg:border-cocoa-umber/15 lg:py-2 lg:pl-16">
+          {items.map(item => (
+            <article key={item.label} className="py-10 first:pt-0 last:pb-0 md:py-12">
+              <p className="mb-5 flex items-center gap-4 text-[13px] font-semibold uppercase tracking-[.18em] text-gold-medium md:text-[14px]">
+                {/* <span aria-hidden="true" className="h-px w-12 bg-gold-medium" /> */}
+                {item.label}
+              </p>
+              <h3 className="font-display text-[clamp(26px,2.7vw,38px)] font-bold leading-[1.15] tracking-[-.025em] text-balance">{item.title}</h3>
+              <p className="mt-4 max-w-[560px] text-[15px] leading-[1.8] text-cocoa-light md:text-[17px]">{item.text}</p>
+            </article>
+          ))}
         </div>
       </div>
     </div>

@@ -4,8 +4,6 @@
 .intro { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 4.2vw, 60px); overflow: hidden; background: radial-gradient(ellipse 100% 70% at 0% 0%, #4d3b33 0, #322a24 64%); color: #f1ebdf; }
 .intro::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 100% 100%, #b99a6030, transparent 56%); }
 .boxArt { position: absolute; z-index: -1; right: -60px; bottom: -60px; width: min(250px, 70%); color: #cbb382; opacity: .17; pointer-events: none; }
-.eyebrow { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; font-size: 11px; font-weight: 500; letter-spacing: .2em; color: #cbb382; }
-.eyebrow > span { width: 30px; height: 1px; background: var(--color-champagne-gold); }
 /* .wrap prefix: the global `.roofer-home h3` rule would otherwise win on specificity. */
 .wrap .title { font-family: var(--font-display); font-size: clamp(28px, 2.6vw, 38px); font-weight: 600; line-height: 1.14; letter-spacing: -.04em; }
 .wrap .title > span { color: #d0b58a; }

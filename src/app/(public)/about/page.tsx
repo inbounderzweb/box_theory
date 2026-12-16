@@ -53,7 +53,6 @@ export default async function Page() {
         <div aria-hidden="true" className="absolute inset-y-0 right-0 -z-10 hidden w-[58%] bg-gold-light/45 [clip-path:polygon(38%_0,100%_0,100%_100%,0_100%)] lg:block" />
         <div className="roofer-container grid items-center gap-12 py-14 md:py-20 lg:grid-cols-[1fr_1.05fr] lg:gap-8 lg:py-24">
           <div>
-            <p className="mb-5 text-[12px] font-semibold uppercase tracking-[.3em] text-gold-medium">{c["hero.eyebrow"]}</p>
             <h1 id="about-title" className="font-display text-[clamp(34px,5vw,60px)] font-semibold leading-[1.08] tracking-[-.03em]">
               {c["hero.title1"]}<br />{c["hero.title2"]}
             </h1>
@@ -153,7 +152,6 @@ export default async function Page() {
           </div>
 
           <div>
-            <p className="mb-4 text-[12px] font-semibold uppercase tracking-[.3em] text-gold-medium">{c["quality.eyebrow"]}</p>
             <h2 id="quality-title" className="font-display text-[clamp(30px,4vw,48px)] font-semibold leading-[1.1] tracking-[-.03em]">
              {c["quality.heading"]} <span className="text-cocoa-light">{c["quality.accent"]}</span>
             </h2>

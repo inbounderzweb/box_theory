@@ -17,9 +17,6 @@ export function WhyChooseUsForm({ content, picture }: { content: WhyChooseUsCont
     <form action={formAction} className="flex max-w-3xl flex-col gap-6">
       <fieldset className="flex flex-col gap-4">
         <legend className="mb-1 text-base font-semibold text-neutral-900">Heading</legend>
-        <label className={label}>Small line above the heading
-          <input name="eyebrow" defaultValue={content.eyebrow} maxLength={80} className={input} />
-        </label>
         <div className="grid gap-4 sm:grid-cols-2">
           <label className={label}>Heading
             <input name="heading" defaultValue={content.heading} maxLength={120} required className={input} />

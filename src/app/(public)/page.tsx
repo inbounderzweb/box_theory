@@ -76,15 +76,12 @@ export default async function Page() {
 
       <IndustriesServed content={c} />
 
-      {/* Wrapper bounds the pinned corrugated section so it releases once the next section has covered it. */}
-      <div>
-        <IndustriesDirectory content={c} />
-        <ProcessJourney content={c} />
-      </div>
+      <IndustriesDirectory content={c} />
+      <ProcessJourney content={c} />
 
       <FeaturedProducts products={featuredProducts} />
 
-      <section className="roofer-section roofer-faq"><div className="roofer-container roofer-split"><div><p className="roofer-eyebrow">{c["faq.eyebrow"]}</p>
+      <section className="roofer-section roofer-faq"><div className="roofer-container roofer-split"><div>
       <h2>{c["faq.line1"]} <br />{c["faq.line2"]}</h2>
       {/* <p className="roofer-intro">Every packaging project is different. Here are a few things to know before we get started.</p>
       <a className="roofer-text-link" href={`mailto:${SITE.email}`}>Ask Us Something Else <span aria-hidden="true">↗</span></a> */}

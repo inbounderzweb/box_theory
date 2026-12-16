@@ -90,7 +90,6 @@ export function IndustriesCarousel({ cards, content: c }: { cards: IndustryCard[
           transition={{ duration: reduceMotion ? 0 : 0.8, ease: EASE }}
         >
           <div>
-            <p className={styles.eyebrow}><span aria-hidden="true" />{c["industries.eyebrow"]}</p>
             <h2 id="industries-title" className={styles.title}>{c["industries.heading"]} <span>{c["industries.accent"]}</span></h2>
           </div>
         </motion.div>

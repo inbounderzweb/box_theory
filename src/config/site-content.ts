@@ -60,7 +60,6 @@ export const CONTENT_PAGES: ContentPage[] = [
         title: "Industries section",
         note: "The industries themselves (names, pictures, links) are managed under Industries.",
         fields: [
-          text("industries.eyebrow", "Small line above the heading", "EVERY INDUSTRIES SERVED"),
           text("industries.heading", "Heading", "Industries We"),
           text("industries.accent", "Highlighted word", "Serve."),
           text("industries.listTitle", "List heading", "Find your industry."),
@@ -69,7 +68,6 @@ export const CONTENT_PAGES: ContentPage[] = [
       {
         title: "Corrugated packaging section",
         fields: [
-          text("corrugated.eyebrow", "Small line above the heading", "CUSTOM SOLUTIONS"),
           text("corrugated.title1", "Heading — first part", "Before They See What's Inside,"),
           text("corrugated.title2", "Heading — highlighted part", "They See the Box."),
           area("corrugated.lead", "Intro text", "How often have you picked up a product because its packaging caught your eye, on a store shelf or while scrolling online? That's the power of a first impression."),
@@ -80,16 +78,15 @@ export const CONTENT_PAGES: ContentPage[] = [
       {
         title: "Process section",
         fields: [
-          text("process.eyebrow", "Small line above the heading", "OPERATING PROCESS"),
-          text("process.title", "Heading", "Boxing It ,"),
+          text("process.title", "Heading", "Boxing It,"),
           text("process.accent", "Highlighted part", "Step by Step."),
+          text("process.lead", "Line under the heading", ""),
           ...PROCESS_STEPS.flatMap((step, i) => [text(`process.s${i + 1}.title`, `Step ${i + 1} — title`, step.title), area(`process.s${i + 1}.body`, `Step ${i + 1} — text`, step.description)]),
         ],
       },
       {
         title: "FAQs",
         fields: [
-          text("faq.eyebrow", "Small line above the heading", "FAQs"),
           text("faq.line1", "Heading — line 1", "No Questions"),
           text("faq.line2", "Heading — line 2", "Left Unboxed."),
           ...FAQS.flatMap(([q, a], i) => [text(`faq.q${i + 1}`, `Question ${i + 1}`, q), area(`faq.a${i + 1}`, `Answer ${i + 1}`, a)]),
@@ -106,7 +103,6 @@ export const CONTENT_PAGES: ContentPage[] = [
       {
         title: "Opening section",
         fields: [
-          text("hero.eyebrow", "Small line above the heading", "About Us"),
           text("hero.title1", "Heading — line 1", "Packaging Consultancy"),
           text("hero.title2", "Heading — line 2", "Built Around Your Product"),
           area("hero.intro", "Intro text", ABOUT_PAGE.intro),
@@ -132,7 +128,6 @@ export const CONTENT_PAGES: ContentPage[] = [
       {
         title: "“Every piece of packaging” section",
         fields: [
-          text("quality.eyebrow", "Small line above the heading", "About Us"),
           text("quality.heading", "Heading", "We Bring Every Piece of"),
           text("quality.accent", "Highlighted part", "Packaging Together."),
           area("quality.body", "Text", "The right packaging involves more than a design. It takes research, material selection, vendor expertise, and careful coordination. We bring these together under one roof, making the entire process simpler for your business."),
@@ -175,7 +170,6 @@ export const CONTENT_PAGES: ContentPage[] = [
         title: "Intro",
         fields: [
           text("banner", "Banner title", "Portfolio"),
-          text("intro.eyebrow", "Small line above the heading", PORTFOLIO.eyebrow),
           text("intro.heading", "Heading", PORTFOLIO.heading),
           area("intro.body", "Text", PORTFOLIO.body),
         ],

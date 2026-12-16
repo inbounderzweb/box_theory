@@ -16,7 +16,8 @@ export function PageHero({ eyebrow, heading, body, tone = "dark" }: PageHeroProp
     <section className={tone === "dark" ? "bg-ivory" : "bg-espresso"}>
       <Container size="wide" className="pb-16 pt-[calc(76px+64px)] lg:pb-24 lg:pt-[calc(76px+96px)]">
         <Reveal className="flex flex-col gap-6">
-          <Eyebrow tone={tone}>{eyebrow}</Eyebrow>
+          {/* The page name only shows as a label while there is no heading. */}
+          {heading ? null : <Eyebrow tone={tone}>{eyebrow}</Eyebrow>}
           {heading ? (
             <h1 className={`display-heading max-w-3xl text-balance ${tone === "dark" ? "text-espresso" : "text-ivory"}`}>
               {heading}

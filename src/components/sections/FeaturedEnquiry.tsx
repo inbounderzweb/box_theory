@@ -121,7 +121,6 @@ export function FeaturedEnquiry() {
     <motion.section id="product-enquiry" data-reveal className={styles.wrap} aria-labelledby={id("title")} {...rise}>
       <div className={styles.intro}>
         <svg className={styles.boxArt} viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth=".6" aria-hidden="true"><path d="m20 5 14 8v15l-14 8-14-8V13L20 5Z" /><path d="m6 13 14 8 14-8M20 21v15M13 9l14 8" /></svg>
-        <p className={styles.eyebrow}><span aria-hidden="true" /> START A CONVERSATION</p>
         <h3 className={styles.title} id={id("title")}>Not sure which format fits? <span>Tell us what you make.</span></h3>
         <p className={styles.lede}>Share a few details, or attach your brief as a PDF. We&rsquo;ll read it and come back to you personally.</p>
       </div>

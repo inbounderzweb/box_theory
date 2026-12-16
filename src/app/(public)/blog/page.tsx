@@ -86,7 +86,6 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
       <section aria-labelledby="blog-intro" className="pb-10 pt-14 md:pb-12 md:pt-20">
         <div className="roofer-container grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
           <div>
-            <p className="mb-4 text-[12px] font-semibold uppercase tracking-[.3em] text-gold-medium">{INTRO.eyebrow}</p>
             <h2 id="blog-intro" className="font-display text-[clamp(28px,3.6vw,44px)] font-semibold leading-[1.12] tracking-[-.03em]">
               {INTRO.heading}
             </h2>

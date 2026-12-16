@@ -24,7 +24,6 @@ export async function saveWhyChooseUsAction(_prev: SectionState, formData: FormD
     body: text(formData, `card${i}Body`, 300),
   }));
   const content: WhyChooseUsContent = {
-    eyebrow: text(formData, "eyebrow", 80),
     heading: text(formData, "heading", 120),
     headingAccent: text(formData, "headingAccent", 60),
     intro: text(formData, "intro", 300),

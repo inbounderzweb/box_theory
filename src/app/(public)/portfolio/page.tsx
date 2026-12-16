@@ -25,7 +25,6 @@ export default async function Page() {
       <section aria-labelledby="portfolio-intro" className="py-14 md:py-20">
         <div className="roofer-container grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end lg:gap-16">
           <div>
-            <p className="mb-4 text-[12px] font-semibold uppercase tracking-[.3em] text-gold-medium">{c["intro.eyebrow"]}</p>
             <h2 id="portfolio-intro" className="font-display text-[clamp(28px,3.6vw,44px)] font-semibold leading-[1.12] tracking-[-.03em]">{c["intro.heading"]}</h2>
           </div>
           <p className="text-[16px] leading-[1.8] text-cocoa-light md:text-[17px]">{c["intro.body"]}</p>
@@ -36,9 +35,6 @@ export default async function Page() {
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(ellipse 55% 45% at 90% 0%, rgb(222 210 188 / .75), transparent 70%), radial-gradient(ellipse 45% 40% at 5% 100%, rgb(207 192 159 / .45), transparent 70%)" }} />
         <div className="roofer-container">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="mx-auto mb-5 flex max-w-[380px] items-center gap-4 text-[12px] font-semibold tracking-[.25em] text-cocoa-light">
-              <span className="h-px flex-1 bg-champagne-gold/70" />OUR CORE PILLARS<span className="h-px flex-1 bg-champagne-gold/70" />
-            </p>
             <h2 id="pillars-title" className="text-balance font-display text-[clamp(32px,4.6vw,56px)] font-semibold leading-[1.08] tracking-[-.04em]">
               {c["pillars.heading"]} <span className="text-gold-medium">{c["pillars.accent"]}</span>
             </h2>

@@ -1,8 +1,6 @@
-.section { position: sticky; top: var(--pin-top, 0px); z-index: 1; overflow: clip; background: #fcfbf8; color: var(--color-cocoa-umber); padding-block: 96px 62px; }
+.section { position: relative; overflow: clip; background: #fcfbf8; color: var(--color-cocoa-umber); padding-block: 96px 62px; }
 .container { width: min(1280px, calc(100% - 96px)); margin-inline: auto; }
 .layout { display: grid; grid-template-columns: 1fr 1.12fr; gap: 70px; align-items: start; }
-.eyebrow { display: flex; align-items: center; gap: 11px; margin-bottom: 23px; color: #79664a; font-size: 10px; font-weight: 500; letter-spacing: .17em; }
-.eyebrow > span { width: 25px; height: 1px; background: #a38857; }
 .section .title { font-family: var(--font-display); font-size: clamp(39px, 4.15vw, 60px); font-weight: 500; line-height: 1.04; letter-spacing: -.05em; }
 .title { text-wrap: balance; margin-left: -.04em; }
 .title > span { display: block; color: #95763e; }
@@ -100,8 +98,6 @@
 @media (max-width: 600px) {
   .section { padding-block: 54px 34px; }
   .container { width: calc(100% - 40px); }
-  .eyebrow { font-size: 8px; gap: 9px; letter-spacing: .12em; margin-bottom: 20px; }
-  .eyebrow > span { width: 19px; }
   .section .title { font-size: clamp(36px, 9.1vw, 49px); line-height: 1.1; }
   .lead { font-size: 13px; margin-top: 19px; line-height: 1.85; }
   .supporting { font-size: 11px; }
@@ -152,5 +148,3 @@
   .consideration:hover .optionIcon, .consideration:hover strong { transform: none; }
 }
 
-/* Layered scroll: section pins at the top (--pin-top lifts it when taller than the viewport); the next section slides over it. */
-@media (prefers-reduced-motion: reduce) { .section { position: relative; top: auto; } }

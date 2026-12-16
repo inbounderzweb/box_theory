@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 
 import { SITE } from "@/lib/content";
 
@@ -11,9 +11,12 @@ import { getSiteInfo } from "@/services/site-content.service";
 import "./globals.css";
 
 /** The one brand typeface, used for every piece of text on the public site: headings, body, buttons and forms. */
-const archivo = Archivo({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Self-hosted (variable, Latin subset): next/font/google kept failing under Turbopack when Google
+// served "/l/font?kit=…" URLs, so the site no longer depends on fetching fonts at build time.
+const archivo = localFont({
+  src: "./fonts/archivo-latin-variable.woff2",
+  weight: "100 900",
+  style: "normal",
   display: "swap",
   variable: "--font-archivo",
 });

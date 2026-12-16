@@ -69,7 +69,6 @@ export function FeaturedProducts({ products }: { products: FeaturedProductCard[]
           transition={{ duration: reduceMotion ? 0 : 0.9, ease: EASE }}
         >
           <div>
-            <p className={styles.eyebrow}><span aria-hidden="true" /> FEATURED PRODUCTS</p>
             <h2 id="featured-products-title">Great things come<br />in <span>thoughtful packaging.</span></h2>
           </div>
         </motion.div>

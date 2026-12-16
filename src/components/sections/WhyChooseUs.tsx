@@ -88,10 +88,6 @@ export function WhyChooseUs({ image: customImage, content: saved }: { image?: st
       />
 
       <div className="roofer-container">
-        <motion.p {...rise(0)} className="mb-5 flex items-center gap-4 text-[12px] font-medium tracking-[.22em] text-[#4a3f38]">
-          {content.eyebrow}
-          <span aria-hidden="true" className="h-px w-16 bg-[#b98a4e] md:w-[96px]" />
-        </motion.p>
         <motion.h2
           {...rise(0.1)}
           id="why-choose-title"

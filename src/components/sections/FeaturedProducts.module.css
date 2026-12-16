@@ -1,7 +1,5 @@
 .section { padding-block: 104px 88px; background: #fff; color: var(--color-cocoa-umber); overflow: clip; }
 .heading { display: flex; justify-content: space-between; align-items: end; gap: 48px; margin-bottom: 52px; }
-.eyebrow { display: flex; align-items: center; gap: 12px; font-size: 11px; font-weight: 500; letter-spacing: .22em; color: var(--color-cocoa-light); margin-bottom: 22px; }
-.eyebrow > span { width: 32px; height: 1px; background: var(--color-champagne-gold); }
 .heading h2 { font-size: clamp(34px, 3.8vw, 56px); line-height: 1.13; letter-spacing: -.045em; }
 .heading h2 > span { color: #9b7d44; }
 .headingAside { max-width: 275px; padding-bottom: 4px; flex-shrink: 0; }
@@ -76,7 +74,6 @@
 @media (max-width: 640px) {
   .section { padding-block: 60px 52px; }
   .heading { margin-bottom: 32px; }
-  .eyebrow { font-size: 9px; margin-bottom: 18px; }
   .headingAside { display: block; }
   .headingAside p { font-size: 13px; }
   .headingAside > a { margin-top: 17px; }
