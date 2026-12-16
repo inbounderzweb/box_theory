@@ -54,10 +54,10 @@ function BoxShowcase({ image }: { image: string }) {
       whileInView={{ opacity: 1, x: 0, scale: 1 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: reduce ? 0.2 : 0.9, delay: 0.1, ease: EASE }}
-      className="relative z-0 order-first min-h-[300px] sm:min-h-[380px] lg:order-none lg:-ml-[10%] lg:min-h-0"
+      className="relative z-0 order-first min-h-[330px] sm:min-h-[420px] lg:order-none lg:-ml-[6%] lg:min-h-0 xl:-ml-[10%]"
     >
-      <div className="absolute inset-[4%]">
-        <FadeImage src={image} alt="" fill sizes="(min-width: 1024px) 32vw, 100vw" quality={80} className="object-contain drop-shadow-[0_26px_26px_rgb(74_56_49/.22)]" />
+      <div className="absolute inset-0 lg:-inset-x-[8%]">
+        <FadeImage src={image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" quality={80} className="object-contain drop-shadow-[0_26px_26px_rgb(74_56_49/.22)]" />
       </div>
     </motion.div>
   );
@@ -95,13 +95,13 @@ export function WhyChooseUs({ image: customImage, content: saved }: { image?: st
         >
           {content.heading} <span className="text-[#b98a4e]">{content.headingAccent}</span>
         </h2>
-        <motion.p {...rise(0.15)} className="mt-4 max-w-[900px] text-[15px] leading-[1.6] text-[#4a3f38] md:text-[17px]">
+        <motion.p {...rise(0.15)} className="mt-4 max-w-[900px] text-[clamp(14px,1.35vw,17px)] leading-[1.6] text-[#4a3f38]">
           {content.intro}
         </motion.p>
 
-        <div className="mt-10 grid items-stretch gap-8 md:mt-14 lg:grid-cols-[minmax(0,2.15fr)_minmax(0,1fr)] lg:gap-10">
+        <div className="mt-10 grid items-stretch gap-8 md:mt-14 lg:grid-cols-[minmax(0,2.15fr)_minmax(0,1fr)] lg:gap-6 xl:gap-10">
           {/* Phones: a swipeable row, one card and a peek of the next. From 640px: the grid. */}
-          <ul className="relative z-10 order-last flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] lg:order-none lg:pb-0 [&::-webkit-scrollbar]:hidden min-[640px]:grid min-[640px]:auto-rows-fr min-[640px]:grid-cols-2 min-[640px]:overflow-visible min-[640px]:pb-0 lg:grid-cols-3 lg:gap-5">
+          <ul className="relative z-10 order-last flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] lg:order-none lg:pb-0 [&::-webkit-scrollbar]:hidden min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:overflow-visible min-[640px]:pb-0 lg:grid-cols-3 lg:gap-4 xl:gap-5">
             {content.cards.map((item, index) => (
               <motion.li
                 key={index}
@@ -109,15 +109,15 @@ export function WhyChooseUs({ image: customImage, content: saved }: { image?: st
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ duration: reduceMotion ? 0.2 : 0.7, delay: 0.2 + index * 0.07, ease: EASE }}
-                className="w-[78%] shrink-0 snap-start rounded-[14px] border border-[#efe5da] bg-[#fffdfb]/85 p-6 backdrop-blur-[3px] shadow-[0_10px_30px_-18px_rgb(74_56_49/.25)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(74_56_49/.35)] min-[640px]:w-auto motion-reduce:transform-none"
+                className="w-[78%] shrink-0 snap-start rounded-[14px] border border-[#efe5da] bg-[#fffdfb]/85 p-5 backdrop-blur-[3px] shadow-[0_10px_30px_-18px_rgb(74_56_49/.25)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-20px_rgb(74_56_49/.35)] min-[640px]:w-auto xl:p-6 motion-reduce:transform-none"
               >
                 <span aria-hidden="true" className="grid size-[46px] place-items-center rounded-[10px] bg-[#f5ebdf] text-[#8a5a2b]">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="size-[26px]">
                     {ICONS[index % ICONS.length]}
                   </svg>
                 </span>
-                <h3 className="mt-5 font-display text-[19px] font-semibold leading-[1.3] tracking-[-.01em] text-[#1f1814] lg:text-[20px]">{item.title}</h3>
-                <p className="mt-3 text-[14px] leading-[1.7] text-[#5a4f48]">{item.body}</p>
+                <h3 className="mt-4 font-display text-[clamp(16px,1.45vw,20px)] font-semibold leading-[1.3] tracking-[-.01em] text-[#1f1814] xl:mt-5">{item.title}</h3>
+                <p className="mt-3 text-[clamp(13px,1.1vw,14px)] leading-[1.65] text-[#5a4f48]">{item.body}</p>
               </motion.li>
             ))}
           </ul>
