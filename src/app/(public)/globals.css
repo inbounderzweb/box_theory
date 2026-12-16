@@ -700,3 +700,7 @@
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-[fadeIn"] { animation: none !important; }
 }
+
+/* AOS "fade-zoom-in": AOS 2.x only fades names starting with "fade", so add the zoom. */
+[data-aos="fade-zoom-in"][data-aos="fade-zoom-in"] { transform: scale(.9); }
+[data-aos="fade-zoom-in"][data-aos="fade-zoom-in"].aos-animate { transform: none; }

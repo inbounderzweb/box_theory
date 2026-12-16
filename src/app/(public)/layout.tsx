@@ -6,6 +6,7 @@ import { SITE } from "@/lib/content";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteInfoProvider } from "@/components/common/site-info";
+import { AosInit } from "@/components/common/AosInit";
 import { getSiteInfo } from "@/services/site-content.service";
 
 import "./globals.css";
@@ -93,6 +94,7 @@ export default async function PublicLayout({
         background: "#ffffff",
       }}
     >
+      <AosInit />
       <Header />
       <main id="main">{children}</main>
       <Footer site={site} />

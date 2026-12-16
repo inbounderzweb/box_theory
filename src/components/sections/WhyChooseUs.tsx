@@ -88,13 +88,13 @@ export function WhyChooseUs({ image: customImage, content: saved }: { image?: st
       />
 
       <div className="roofer-container">
-        <motion.h2
-          {...rise(0.1)}
+        <h2
+          data-aos="fade-zoom-in"
           id="why-choose-title"
           className="font-display text-[clamp(30px,4vw,56px)] font-semibold leading-[1.1] tracking-[-.02em] text-[#2b221d]"
         >
           {content.heading} <span className="text-[#b98a4e]">{content.headingAccent}</span>
-        </motion.h2>
+        </h2>
         <motion.p {...rise(0.15)} className="mt-4 max-w-[900px] text-[15px] leading-[1.6] text-[#4a3f38] md:text-[17px]">
           {content.intro}
         </motion.p>
