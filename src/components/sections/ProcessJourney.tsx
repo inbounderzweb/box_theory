@@ -1,14 +1,17 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { type CSSProperties, type KeyboardEvent, useRef, useState } from "react";
 import { PROCESS_STEPS as STEP_DEFAULTS } from "@/lib/content";
 import styles from "./ProcessJourney.module.css";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-// Centre of each stage in the original carton illustration.
-const STAGE_X = [15.7, 30, 43.9, 58.2, 80];
+// One line icon per step, in step order (public/images/icons). Drawn as a CSS mask so it takes the text colour.
+const STEP_ICONS = ["01-connect", "02-investigate", "03-conceptualise", "04-source", "05-coordinate"].map(name => `/images/icons/${name}.svg`);
+
+function StepIcon({ index, className }: { index: number; className: string }) {
+  return <span aria-hidden="true" className={className} style={{ "--icon": `url(${STEP_ICONS[index % STEP_ICONS.length]})` } as CSSProperties} />;
+}
 
 function Arrow({ next = false }: { next?: boolean }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={next ? "M5 12h14m-5-5 5 5-5 5" : "M6 18 18 6M6 6h12v12"} /></svg>;
@@ -19,7 +22,6 @@ export function ProcessJourney({ content: c }: { content: Record<string, string>
   const reduceMotion = useReducedMotion();
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const selected = PROCESS_STEPS[active];
 
   const selectStep = (index: number) => {
     setActive(index);
@@ -69,21 +71,9 @@ export function ProcessJourney({ content: c }: { content: Record<string, string>
           viewport={{ once: true, amount: 0.1 }}
           transition={{ duration: reduceMotion ? 0 : 0.85, delay: reduceMotion ? 0 : 0.1, ease: EASE }}
         >
-          <div className={styles.artwork} style={{ "--stage-x": `${STAGE_X[active]}%` } as CSSProperties}>
-            <span className={styles.stageGlow} aria-hidden="true" />
-            <Image
-              src="/images/process/process_desktop.webp"
-              alt="Packaging stages connected by a gold ribbon: planning, research, materials, prototypes, production and delivery"
-              width={2170}
-              height={386}
-              sizes="(max-width: 640px) 1000px, (max-width: 1200px) 90vw, 1120px"
-              className={styles.illustration}
-            />
-            <span className={styles.artworkCaption} aria-hidden="true">{selected.step} / {String(PROCESS_STEPS.length).padStart(2, "0")}<span>{selected.title}</span></span>
-          </div>
-
-          <div className={styles.tabArea}>
-            <div className={styles.rail} aria-hidden="true"><span style={{ width: `${(active / (PROCESS_STEPS.length - 1)) * 100}%` }} /></div>
+          {/* Tablet and desktop: five columns under one hairline; a gold marker slides to the selected step. */}
+          <div className={styles.tabArea} style={{ "--active": active, "--count": PROCESS_STEPS.length } as CSSProperties}>
+            <span className={styles.marker} aria-hidden="true" />
             <div className={styles.tabs} role="tablist" aria-label="Packaging process stages">
               {PROCESS_STEPS.map((step, index) => (
                 <button
@@ -101,8 +91,8 @@ export function ProcessJourney({ content: c }: { content: Record<string, string>
                   className={styles.tab}
                 >
                   <span className={styles.stepNumber}>{step.step}</span>
+                  <StepIcon index={index} className={`${styles.icon} ${styles.tabIcon}`} />
                   <span className={styles.stepTitle}>{step.title}</span>
-                  <span className={styles.stepDot} aria-hidden="true" />
                 </button>
               ))}
             </div>
@@ -119,6 +109,18 @@ export function ProcessJourney({ content: c }: { content: Record<string, string>
               </div>
             ))}
           </div>
+          {/* Phones: every step at once, as a vertical timeline. */}
+          <ol className={styles.timeline}>
+            {PROCESS_STEPS.map((step, index) => (
+              <li key={step.id} className={styles.timelineItem}>
+                <StepIcon index={index} className={`${styles.icon} ${styles.timelineIcon}`} />
+                <div>
+                  <h3><span>{step.step}</span>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
           {/* <p className={styles.hint}><span aria-hidden="true">↳</span> Select a step to explore the journey.</p> */}
         </motion.div>
       </div>
