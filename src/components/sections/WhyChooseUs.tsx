@@ -54,9 +54,9 @@ function BoxShowcase({ image }: { image: string }) {
       whileInView={{ opacity: 1, x: 0, scale: 1 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: reduce ? 0.2 : 0.9, delay: 0.1, ease: EASE }}
-      className="relative z-0 order-first min-h-[330px] sm:min-h-[420px] lg:order-none lg:-ml-[6%] lg:min-h-0 xl:-ml-[10%]"
+      className="relative z-0 order-first min-h-[290px] sm:min-h-[420px] lg:order-none lg:-ml-[6%] lg:min-h-0 xl:-ml-[10%]"
     >
-      <div className="absolute inset-0 lg:-inset-x-[8%]">
+      <div className="absolute inset-0 max-sm:-inset-x-[10%] lg:-inset-x-[8%]">
         <FadeImage src={image} alt="" fill sizes="(min-width: 1024px) 40vw, 100vw" quality={80} className="object-contain drop-shadow-[0_26px_26px_rgb(74_56_49/.22)]" />
       </div>
     </motion.div>
@@ -79,7 +79,7 @@ export function WhyChooseUs({ image: customImage, content: saved }: { image?: st
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-title"
-      className="relative isolate overflow-hidden bg-[#faf6f1] py-20 text-[#2b221d] md:py-28"
+      className="relative isolate overflow-hidden bg-[#faf6f1] py-12 text-[#2b221d] sm:py-20 md:py-28"
     >
       {/* Soft diagonal band behind the picture, top right. */}
       <div
@@ -99,7 +99,7 @@ export function WhyChooseUs({ image: customImage, content: saved }: { image?: st
           {content.intro}
         </motion.p>
 
-        <div className="mt-10 grid items-stretch gap-8 md:mt-14 lg:grid-cols-[minmax(0,2.15fr)_minmax(0,1fr)] lg:gap-6 xl:gap-10">
+        <div className="mt-4 grid items-stretch gap-2 sm:mt-10 sm:gap-8 md:mt-14 lg:grid-cols-[minmax(0,2.15fr)_minmax(0,1fr)] lg:gap-6 xl:gap-10">
           {/* Phones: a swipeable row, one card and a peek of the next. From 640px: the grid. */}
           <ul className="relative z-10 order-last flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 [-ms-overflow-style:none] [scrollbar-width:none] lg:order-none lg:pb-0 [&::-webkit-scrollbar]:hidden min-[640px]:grid min-[640px]:grid-cols-2 min-[640px]:overflow-visible min-[640px]:pb-0 lg:grid-cols-3 lg:gap-4 xl:gap-5">
             {content.cards.map((item, index) => (
