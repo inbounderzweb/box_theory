@@ -54,6 +54,9 @@ export function IndustriesCarousel({ cards, content: c }: { cards: IndustryCard[
   // Only manual picks are announced — a live region firing on every
   // automatic change would talk over screen-reader users constantly.
   const [announcement, setAnnouncement] = useState("");
+  // Width ÷ height of each loaded picture, so the card takes the picture's
+  // exact shape and shows all of it: no cropping and no empty bands.
+  const [ratios, setRatios] = useState<Record<string, number>>({});
   const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
 
@@ -132,10 +135,10 @@ export function IndustriesCarousel({ cards, content: c }: { cards: IndustryCard[
             </div>
           </div>
 
-          <div id="industry-preview" role="region" aria-label={selected.name} className={styles.preview}>
+          <div id="industry-preview" role="region" aria-label={selected.name} className={styles.preview} style={selected.image && ratios[selected.image] ? { aspectRatio: ratios[selected.image], minHeight: 0 } : undefined}>
             <AnimatePresence initial={false}>
               <motion.div key={selected.id} className={styles.imageLayer} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduceMotion ? 0 : 0.75, ease: EASE }} aria-hidden="true">
-                {selected.image ? <><Image src={selected.image} alt="" fill sizes="(max-width: 900px) calc(100vw - 40px), 55vw" unoptimized={selected.image.endsWith(".svg")} className={styles.imageBackdrop} /><Image src={selected.image} alt="" fill sizes="(max-width: 900px) calc(100vw - 40px), 55vw" unoptimized={selected.image.endsWith(".svg")} className={styles.image} /></> : <div className={styles.imageFallback}><Icon id={selected.id} /></div>}
+                {selected.image ? <Image src={selected.image} alt="" fill sizes="(max-width: 900px) calc(100vw - 40px), 55vw" unoptimized={selected.image.endsWith(".svg")} className={styles.image} onLoad={event => { const { naturalWidth: w, naturalHeight: h } = event.currentTarget; const src = selected.image!; if (w && h) setRatios(prev => (prev[src] === w / h ? prev : { ...prev, [src]: w / h })); }} /> : <div className={styles.imageFallback}><Icon id={selected.id} /></div>}
               </motion.div>
             </AnimatePresence>
             <div className={styles.shade} aria-hidden="true" />
