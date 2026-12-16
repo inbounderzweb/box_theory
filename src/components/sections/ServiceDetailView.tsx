@@ -1,4 +1,3 @@
-import { FadeImage } from "@/components/common/FadeImage";
 import Link from "next/link";
 
 import { PageBanner } from "@/components/sections/PageBanner";
@@ -12,19 +11,18 @@ function Icon({ path, className = "size-6" }: { path: string; className?: string
   return <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={path} /></svg>;
 }
 
-const H3 = "relative pb-4 font-display text-[20px] font-semibold uppercase tracking-wide after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-10 after:bg-gold-medium";
+const H3 = "relative pb-4 font-display text-[20px] leading-[30px] font-semibold uppercase tracking-wide after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-10 after:bg-gold-medium";
 
 /** `service` only picks which service to show; its text and picture come from Page Content → Services. */
 export async function ServiceDetailView({ service: pick, bannerTitle, crumbs }: { service: Pick<ServiceDetail, "slug">; bannerTitle?: string; crumbs: { label: string; href?: string }[] }) {
-  const [{ services: SERVICES, images }, SITE] = await Promise.all([getServices(), getSiteInfo()]);
+  const [{ services: SERVICES }, SITE] = await Promise.all([getServices(), getSiteInfo()]);
   const service = SERVICES.find(item => item.slug === pick.slug) ?? SERVICES[0];
-  const photo = images[service.slug] ?? images[SERVICES[0].slug];
 
   return (
     <div className="bg-white text-cocoa-umber">
       <PageBanner title={bannerTitle ?? service.title} crumbs={crumbs} />
 
-      <div className="roofer-container grid gap-12 py-12 md:py-16 lg:grid-cols-[280px_1fr] lg:gap-14">
+      <div className="roofer-container grid gap-12 mt-4 pb-12 md:pb-16 lg:grid-cols-[280px_1fr] lg:gap-14">
         <aside className="order-2 flex flex-col gap-10 lg:order-1 lg:sticky lg:top-6 lg:self-start">
           <div>
             <h2 className={H3}>Our Services</h2>
@@ -46,28 +44,16 @@ export async function ServiceDetailView({ service: pick, bannerTitle, crumbs }: 
               <li className="flex gap-3 py-4"><Icon className="mt-0.5 size-5 shrink-0 text-gold-medium" path="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" /><span><strong className="block">Call us on</strong><a href={`tel:${SITE.phoneHref}`} className="text-cocoa-light hover:text-cocoa-umber">{SITE.phone}</a></span></li>
               <li className="flex gap-3 pt-4"><Icon className="mt-0.5 size-5 shrink-0 text-gold-medium" path="M4 6h16v12H4V6Zm0 1 8 6 8-6" /><span className="min-w-0"><strong className="block">Mail us at</strong><a href={`mailto:${SITE.email}`} className="break-words text-cocoa-light hover:text-cocoa-umber">{SITE.email}</a></span></li>
             </ul>
-            <Link href="/contact" className="mt-6 inline-flex w-full items-center justify-center gap-3 rounded-md bg-cocoa-umber px-6 py-3.5 text-[15px] font-medium text-gold-lightest transition hover:bg-cocoa-light">Get a Quote <span aria-hidden="true">→</span></Link>
           </div>
         </aside>
 
         <div className="order-1 min-w-0 lg:order-2">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-gold-lightest">
-            <FadeImage src={photo} alt={service.title} fill priority sizes="(max-width: 1024px) 100vw, 66vw" className="object-cover" />
+          <div className="mb-6 flex justify-end">
+            <Link href="/contact" className="inline-flex h-[46px] items-center justify-center gap-3 rounded-md bg-cocoa-umber px-6 text-[15px] font-medium text-gold-lightest transition hover:bg-cocoa-light">Get a Quote <span aria-hidden="true">→</span></Link>
           </div>
 
-          <section aria-labelledby="desc-title" className="mt-12 grid items-center gap-8 md:grid-cols-[1.3fr_1fr]">
-            <div>
-              <h2 id="desc-title" className={H3}>Description</h2>
-              <p className="mt-6 text-[16px] leading-[1.85] text-cocoa-light">{service.heroDescription}</p>
-            </div>
-            <div className="relative mx-auto aspect-[4/3] w-full max-w-[360px] overflow-hidden rounded-xl md:max-w-none">
-              <FadeImage src="/images/industries/retail-ecommerce.jpg" alt="" fill sizes="(max-width: 768px) 80vw, 28vw" className="object-cover" />
-            </div>
-          </section>
-
-          <section aria-labelledby="incl-title" className="mt-14 border-t border-gold-light/80 pt-10">
-            <h2 id="incl-title" className={H3}>What It Includes</h2>
-            <ul className="mt-8 grid gap-5 sm:grid-cols-2">
+          <section aria-label="What it includes">
+            <ul className="grid gap-5 sm:grid-cols-2">
               {service.whatItIncludes.map(item => (
                 <li key={item} className="flex items-start gap-4 rounded-xl border border-gold-light/80 p-6">
                   <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold-lightest text-cocoa-umber"><Icon path={ICON} /></span>
@@ -75,6 +61,10 @@ export async function ServiceDetailView({ service: pick, bannerTitle, crumbs }: 
                 </li>
               ))}
             </ul>
+          </section>
+
+          <section aria-label="Description" className="mt-10">
+            <p className="max-w-[760px] text-[16px] leading-[1.85] text-cocoa-light">{service.heroDescription}</p>
           </section>
 
           <section aria-labelledby="benefits-title" className="mt-14">
