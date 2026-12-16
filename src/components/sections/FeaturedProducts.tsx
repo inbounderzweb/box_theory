@@ -34,14 +34,14 @@ function ProductCard({ product, index }: { product: FeaturedProductCard; index: 
       transition={{ duration: reduceMotion ? 0 : 0.95, delay: reduceMotion ? 0 : index * 0.13, ease: EASE }}
     >
       <div className={styles.visual} onPointerMove={followPointer} onPointerLeave={() => { x.set(0); y.set(0); }}>
-        {product.isCutout && <><span className={styles.orbit} aria-hidden="true" /><span className={styles.floorShadow} aria-hidden="true" /></>}
         <motion.div className={styles.imagePlane} style={reduceMotion ? undefined : { rotateX, rotateY, transformPerspective: 900 }}>
           <Image
             src={product.image}
             alt={product.name}
             fill
             sizes="(max-width: 640px) calc(100vw - 40px), (max-width: 960px) 50vw, 40vw"
-            className={product.isCutout ? styles.cutout : styles.photo}
+            // Every picture fills its card edge to edge, the "Floating product style" one included.
+            className={styles.photo}
             style={product.imagePosition ? { objectPosition: product.imagePosition } : undefined}
           />
         </motion.div>
