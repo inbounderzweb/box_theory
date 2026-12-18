@@ -704,3 +704,5 @@
 /* AOS "fade-zoom-in": AOS 2.x only fades names starting with "fade", so add the zoom. */
 [data-aos="fade-zoom-in"][data-aos="fade-zoom-in"] { transform: scale(.9); }
 [data-aos="fade-zoom-in"][data-aos="fade-zoom-in"].aos-animate { transform: none; }
+
+@media (max-width: 640px) { .roofer-faq .roofer-split > div:first-child h2 { text-align: center; } }

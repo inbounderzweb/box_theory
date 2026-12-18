@@ -54,5 +54,9 @@ export async function verifyBannerUpload(
   if (!(BANNER_RULES[kind].extensions as readonly string[]).includes(stored.format)) {
     return { ok: false, error: bannerFormatError(label, kind, name) };
   }
-  return { ok: true, asset: { url: stored.secure_url, publicId: stored.public_id, resourceType: kind, bytes: stored.bytes } };
+  // QuickTime (.mov) files do not play in every browser: have Cloudinary deliver them as H.264 MP4.
+  const url = stored.format === "mov"
+    ? stored.secure_url.replace("/video/upload/", "/video/upload/vc_h264,f_mp4/").replace(/\.mov$/i, ".mp4")
+    : stored.secure_url;
+  return { ok: true, asset: { url, publicId: stored.public_id, resourceType: kind, bytes: stored.bytes } };
 }

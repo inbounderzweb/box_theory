@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SiteInfoProvider } from "@/components/common/site-info";
 import { AosInit } from "@/components/common/AosInit";
+import { PageTracker } from "@/components/common/PageTracker";
 import { getSiteInfo } from "@/services/site-content.service";
 
 import "./globals.css";
@@ -95,6 +96,7 @@ export default async function PublicLayout({
       }}
     >
       <AosInit />
+      <PageTracker />
       <Header />
       <main id="main">{children}</main>
       <Footer site={site} />

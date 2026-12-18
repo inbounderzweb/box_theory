@@ -95,6 +95,30 @@
   .actions p { max-width: none; text-align: center; }
   .submit { width: 100%; }
   .drop { padding: 14px; gap: 13px; }
+
+  /* Compact phone layout: tighter panels, smaller type and shorter fields, so the form reads as one short card.
+     Field text stays 16px: anything smaller makes iOS zoom the page in when a field is tapped. */
+  .wrap { margin-top: 36px; }
+  .intro { padding: 26px 20px 24px; }
+  .boxArt { display: none; }
+  .wrap .title { font-size: 24px; line-height: 1.18; letter-spacing: -.03em; }
+  /* Phones: just the headline in the dark panel, and no "Your details / * Required" bar above the fields. */
+  .lede, .formTop { display: none; }
+  .intro { text-align: center; }
+  .formSide { padding: 22px 18px 24px; }
+  .fields { gap: 14px; }
+  .label { margin-bottom: 6px; font-size: 12px; }
+  .field input:not([type="file"]) { height: 46px; padding: 0 13px; }
+  .field textarea { min-height: 92px; padding: 11px 13px; }
+  .drop { padding: 11px 12px; gap: 11px; }
+  .dropIcon { width: 36px; height: 36px; }
+  .dropIcon svg { width: 18px; height: 18px; }
+  .dropText strong { font-size: 12.5px; }
+  .dropText > span { font-size: 11px; }
+  .alert { margin-top: 16px; }
+  .actions { margin-top: 20px; gap: 10px; }
+  .actions p { display: none; }
+  .submit { height: 48px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .check, .check path, .spinner { animation: none; }

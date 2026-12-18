@@ -4,6 +4,7 @@ import { getPageStats } from "@/services/page.service";
 import { getBlogStats, listRecentBlogPosts } from "@/services/blog.service";
 import { getTestimonialStats } from "@/services/testimonial.service";
 import { getEnquiryStats, listRecentEnquiries, getEnquiryDailyCounts } from "@/services/enquiry.service";
+import { getVisitorStats } from "@/services/analytics.service";
 import { getMediaStats } from "@/services/media.service";
 import { listRecentAuditLogs } from "@/services/audit.service";
 import { StatTile } from "@/components/admin/stat-tile";
@@ -37,6 +38,7 @@ export default async function DashboardPage() {
     recentBlogPosts,
     recentEnquiries,
     recentActivity,
+    visitors,
   ] = await Promise.all([
     getPageStats(),
     getBlogStats(),
@@ -47,6 +49,7 @@ export default async function DashboardPage() {
     listRecentBlogPosts(4),
     listRecentEnquiries(4),
     listRecentAuditLogs(8),
+    getVisitorStats(14),
   ]);
 
   const rangeStart = new Date(dailyEnquiries[0].date);
@@ -210,6 +213,49 @@ export default async function DashboardPage() {
           </ul>
         </section>
       </div>
+
+      <section className="rounded-2xl border border-neutral-200 bg-white p-5">
+        <div className="mb-4 flex items-center gap-2">
+          <PeopleIcon className="h-5 w-5 text-indigo-600" />
+          <div>
+            <p className="font-semibold text-neutral-900">Website Visitors</p>
+            <p className="text-xs text-neutral-500">Unique visitors to the public site, counted per day (bots and admin pages excluded)</p>
+          </div>
+        </div>
+        <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {([["Today", visitors.today], ["Last 7 days", visitors.week], ["Last 30 days", visitors.month]] as const).map(([label, v]) => (
+            <div key={label} className="rounded-xl bg-neutral-50 p-4">
+              <p className="text-xs text-neutral-500">{label}</p>
+              <p className="text-2xl font-semibold text-neutral-900">{v.visitors.toLocaleString()}</p>
+              <p className="text-xs text-neutral-500">{v.views.toLocaleString()} page views</p>
+            </div>
+          ))}
+        </div>
+        <EnquiriesChart data={visitors.daily} unit="visitors" period="last 14 days" />
+        <div className="mt-6 grid gap-6 md:grid-cols-3">
+          <VisitorList title="Top pages (30 days)" rows={visitors.topPages} />
+          <VisitorList title="Devices" rows={visitors.devices} />
+          <VisitorList title="Where visitors come from" rows={visitors.referrers} />
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function VisitorList({ title, rows }: { title: string; rows: { label: string; count: number }[] }) {
+  const max = Math.max(...rows.map(r => r.count), 1);
+  return (
+    <div>
+      <p className="mb-2 text-sm font-medium text-neutral-900">{title}</p>
+      <ul className="flex flex-col gap-2">
+        {rows.length === 0 && <li className="text-sm text-neutral-500">No data yet.</li>}
+        {rows.map(row => (
+          <li key={row.label} className="text-sm">
+            <div className="flex justify-between gap-3"><span className="truncate capitalize text-neutral-700">{row.label}</span><span className="tabular-nums text-neutral-500">{row.count}</span></div>
+            <div className="mt-1 h-1.5 rounded-full bg-neutral-100"><div className="h-full rounded-full bg-indigo-500" style={{ width: `${(row.count / max) * 100}%` }} /></div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

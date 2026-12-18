@@ -22,9 +22,9 @@ export const BANNER_RULES = {
   video: {
     maxBytes: MAX_BANNER_VIDEO_MB * 1024 * 1024,
     maxMb: MAX_BANNER_VIDEO_MB,
-    formats: "MP4 or WEBM",
-    extensions: ["mp4", "webm"],
-    mimeTypes: ["video/mp4", "video/webm"],
+    formats: "MP4, MOV or WEBM",
+    extensions: ["mp4", "webm", "mov"],
+    mimeTypes: ["video/mp4", "video/webm", "video/quicktime"],
   },
 } as const;
 

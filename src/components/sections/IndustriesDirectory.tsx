@@ -127,9 +127,6 @@ export function IndustriesDirectory({ content: c }: { content: Record<string, st
                 </div>
               </div>
             </div>
-            <div className={styles.mobileOptions} role="group" aria-label="Explore your carton options">
-              {CONSIDERATIONS.map((item, index) => <button key={item.id} type="button" className={styles.mobileOption} onClick={() => setActive(index)} aria-pressed={index === active} aria-controls="carton-detail"><LineIcon path={item.icon} /><span>{["Fit", "Strength", "Brand"][index]}</span></button>)}
-            </div>
             {/* <div className={styles.detail} id="carton-detail" aria-live="polite" aria-atomic="true">
               <motion.div key={selected.id} initial={{ opacity: reduceMotion ? 1 : 0, y: reduceMotion ? 0 : 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: reduceMotion ? 0 : 0.5, ease: EASE }}>
                 <span className={styles.detailEyebrow}>THOUGHT THROUGH, INSIDE & OUT</span>

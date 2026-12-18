@@ -17,7 +17,7 @@ function niceMax(max: number): number {
   return Math.ceil(max / magnitude) * magnitude;
 }
 
-export function EnquiriesChart({ data }: { data: Point[] }) {
+export function EnquiriesChart({ data, unit = "enquiries", period = "last 7 days" }: { data: Point[]; unit?: string; period?: string }) {
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   const plotWidth = WIDTH - PAD_LEFT - PAD_RIGHT;
@@ -50,7 +50,7 @@ export function EnquiriesChart({ data }: { data: Point[] }) {
 
   return (
     <div className="relative">
-      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="w-full" role="img" aria-label="Enquiries received in the last 7 days">
+      <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className="w-full" role="img" aria-label={`${unit} in the ${period}`}>
         {yTicks.map((tick) => (
           <g key={tick}>
             <line x1={PAD_LEFT} x2={WIDTH - PAD_RIGHT} y1={yFor(tick)} y2={yFor(tick)} stroke="#e1e0d9" strokeWidth={1} />
@@ -103,7 +103,7 @@ export function EnquiriesChart({ data }: { data: Point[] }) {
             top: `${(yFor(hovered.count) / HEIGHT) * 100}%`,
           }}
         >
-          <p className="font-semibold text-neutral-900">{hovered.count} enquiries</p>
+          <p className="font-semibold text-neutral-900">{hovered.count} {unit}</p>
           <p className="text-neutral-500">
             {new Date(hovered.date).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}
           </p>

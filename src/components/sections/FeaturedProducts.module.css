@@ -1,7 +1,8 @@
 .section { padding-block: 104px 88px; background: #fff; color: var(--color-cocoa-umber); overflow: clip; }
-.heading { display: flex; justify-content: space-between; align-items: end; gap: 48px; margin-bottom: 52px; }
+.heading { display: flex; justify-content: center; align-items: center; text-align: center; gap: 48px; margin-bottom: 52px; }
 .heading h2 { font-size: clamp(34px, 3.8vw, 56px); line-height: 1.13; letter-spacing: -.045em; }
 .heading h2 > span { color: #9b7d44; }
+.mobileBreak { display: none; }
 .headingAside { max-width: 275px; padding-bottom: 4px; flex-shrink: 0; }
 .headingAside p { color: var(--color-cocoa-light); font-size: 14px; line-height: 1.85; }
 .headingAside > a { display: inline-flex; align-items: center; gap: 22px; font-size: 12px; font-weight: 600; margin-top: 24px; padding-bottom: 7px; border-bottom: 1px solid var(--color-gold-medium); }
@@ -58,23 +59,23 @@
 }
 @media (max-width: 960px) {
   .section { padding-block: 76px 64px; }
-  .heading { align-items: start; flex-direction: column; gap: 24px; }
+  .heading { align-items: center; text-align: center; flex-direction: column; gap: 24px; }
   .headingAside { max-width: none; display: flex; align-items: center; gap: 35px; justify-content: space-between; width: 100%; }
   .headingAside p { max-width: 390px; }
   .headingAside > a { flex-shrink: 0; margin: 0; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
-  .heroCard { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; border: 1px solid var(--color-gold-light); border-radius: 12px; padding: 18px; }
-  .heroCard .cardBody { padding: 0 14px 0 0; }
-  .heroCard .visual { height: 310px; }
-  .visual { height: 320px; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .heroCard .visual, .visual { height: 280px; }
+  .cardBody { text-align: center; }
   .cardBody h3 { font-size: 24px; }
   .customNote p > span { display: block; }
 }
 @media (max-width: 640px) {
   .section { padding-block: 60px 52px; }
-  .heading { margin-bottom: 32px; }
+  .heading { margin-bottom: 32px; align-items: center; text-align: center; }
+  .mobileBreak { display: inline; }
+  .desktopBreak { display: none; }
   .headingAside { display: block; }
-  .headingAside p { font-size: 13px; }
+  .headingAside p { font-size: 13px; margin-inline: auto; }
   .headingAside > a { margin-top: 17px; }
   .grid { grid-template-columns: 1fr; gap: 36px; }
   .heroCard { grid-column: auto; display: flex; gap: 0; align-items: stretch; padding: 0; border: 0; }
@@ -83,7 +84,7 @@
   .cardMeta { inset-inline: 20px; }
   .cardMeta > span:first-child { font-size: 8px; }
   .visualCaption { left: 20px; font-size: 9px; }
-  .cardBody { padding-top: 24px; }
+  .cardBody { padding-top: 24px; text-align: center; }
   .cardBody p { margin-bottom: 18px; }
   .moreFormats { margin-top: 38px; padding-top: 25px; gap: 20px; }
   .moreFormats ul { gap: 8px; }

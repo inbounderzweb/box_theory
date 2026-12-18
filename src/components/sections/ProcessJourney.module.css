@@ -72,9 +72,9 @@
 @media (max-width: 640px) {
   .section { padding-block: 54px; }
   .container { width: calc(100% - 40px); gap: 30px; }
-  .intro { display: block; }
-  .section .title { font-size: clamp(36px, 9.1vw, 49px); line-height: 1.1; }
-  .lead { font-size: 13px; margin-top: 19px; }
+  .intro { display: block; text-align: center; }
+  .section .title { font-size: clamp(36px, 9.1vw, 49px); line-height: 1.1; margin-left: 0; }
+  .lead { font-size: 13px; margin-top: 19px; margin-inline: auto; }
   .art { display: none; }
   .steps { gap: 10px; }
   .item { grid-template-columns: 34px 32px minmax(0, 1fr) 28px; column-gap: 12px; min-height: 62px; padding: 12px; border-radius: 12px; }

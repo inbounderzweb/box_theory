@@ -69,7 +69,8 @@ export function FeaturedProducts({ products }: { products: FeaturedProductCard[]
           transition={{ duration: reduceMotion ? 0 : 0.9, ease: EASE }}
         >
           <div>
-            <h2 id="featured-products-title">Great things come<br />in <span>thoughtful packaging.</span></h2>
+            {/* Desktop: "Great things come" / "in thoughtful packaging." Phones: "Great things" / "come in thoughtful packaging." */}
+            <h2 id="featured-products-title">Great things<br className={styles.mobileBreak} /> come <br className={styles.desktopBreak} />in <span>thoughtful packaging.</span></h2>
           </div>
         </motion.div>
 

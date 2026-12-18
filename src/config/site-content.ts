@@ -63,6 +63,8 @@ export const CONTENT_PAGES: ContentPage[] = [
           text("industries.heading", "Heading", "Industries We"),
           text("industries.accent", "Highlighted word", "Serve."),
           text("industries.listTitle", "List heading", "Find your industry."),
+          text("industries.eyebrow", "Small label above the heading (phones only)", "Industry Solutions"),
+          area("industries.intro", "Intro text (phones only)", "How often have you picked up a product because its packaging caught your eye, on a store shelf or while scrolling online? That's the power of a first impression."),
         ],
       },
       {
