@@ -7,6 +7,10 @@ const siteSettingsSchema = new Schema(
     tagline: { type: String, trim: true },
     logo: { type: String, trim: true },
     contactEmail: { type: String, trim: true },
+    // Where new-enquiry alerts are sent. Falls back to contactEmail when empty.
+    enquiryNotificationEmail: { type: String, trim: true },
+    // Where traffic reports are sent. Falls back to enquiryNotificationEmail, then contactEmail.
+    trafficReportEmail: { type: String, trim: true },
     contactPhone: { type: String, trim: true },
     address: { type: String, trim: true },
     socialLinks: {

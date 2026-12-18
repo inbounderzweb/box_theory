@@ -3,6 +3,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { ContactEnquiry } from "@/models/ContactEnquiry";
 import { getPagination, totalPages, startOfMonth, startOfDay } from "@/lib/utils";
 import type { EnquiryStatus } from "@/lib/constants";
+import { notifyNewEnquiry } from "@/services/notification.service";
 import type { EnquiryInput } from "@/validations/enquiry.schema";
 
 type CreateEnquiryInput = Omit<EnquiryInput, "website" | "email"> & {
@@ -12,7 +13,7 @@ type CreateEnquiryInput = Omit<EnquiryInput, "website" | "email"> & {
 
 export async function createEnquiry(input: CreateEnquiryInput, ipAddress?: string) {
   await connectToDatabase();
-  return ContactEnquiry.create({
+  const enquiry = await ContactEnquiry.create({
     name: input.name,
     company: input.company || undefined,
     email: input.email || undefined,
@@ -24,6 +25,8 @@ export async function createEnquiry(input: CreateEnquiryInput, ipAddress?: strin
     referenceFile: input.referenceFile,
     ipAddress,
   });
+  await notifyNewEnquiry({ ...input, email: input.email || undefined });
+  return enquiry;
 }
 
 export async function listEnquiriesAdmin(params: {

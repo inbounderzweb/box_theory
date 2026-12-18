@@ -12,6 +12,7 @@ export const adminNavigation: AdminNavItem[] = [
   { label: "Blog", href: "/admin/blog", resource: "blog" },
   { label: "Testimonials", href: "/admin/testimonials", resource: "testimonials" },
   { label: "Enquiries", href: "/admin/enquiries", resource: "enquiries" },
+  { label: "Traffic", href: "/admin/traffic", resource: "settings", icon: "traffic" },
   { label: "Media", href: "/admin/media", resource: "media" },
   { label: "Industries", href: "/admin/industries", resource: "settings", icon: "industries" },
   { label: "Featured Products", href: "/admin/featured-products", resource: "settings", icon: "products" },

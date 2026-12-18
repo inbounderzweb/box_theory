@@ -23,6 +23,8 @@ export async function updateSettingsAction(_prev: SettingsFormState, formData: F
     siteName: formData.get("siteName"),
     tagline: formData.get("tagline") || undefined,
     contactEmail: formData.get("contactEmail") || undefined,
+    enquiryNotificationEmail: formData.get("enquiryNotificationEmail") || undefined,
+    trafficReportEmail: formData.get("trafficReportEmail") || undefined,
     contactPhone: formData.get("contactPhone") || undefined,
     address: formData.get("address") || undefined,
   });

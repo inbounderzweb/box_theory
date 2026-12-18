@@ -15,6 +15,8 @@ export async function getSiteSettings() {
     siteName: siteConfig.name,
     tagline: siteConfig.tagline,
     contactEmail: "",
+    enquiryNotificationEmail: "",
+    trafficReportEmail: "",
     contactPhone: "",
     address: "",
   };
@@ -27,4 +29,14 @@ export async function updateSiteSettings(input: SettingsInput, userId: string) {
     { ...input, updatedBy: userId },
     { new: true, upsert: true, setDefaultsOnInsert: true }
   );
+}
+
+/** Resolves who gets which email. Each address falls back to the next: traffic → enquiry → contact email. */
+export async function getEmailRecipients() {
+  await connectToDatabase();
+  const s = await SiteSettings.findOne().lean();
+  const contact = s?.contactEmail || "";
+  const enquiries = s?.enquiryNotificationEmail || contact;
+  const traffic = s?.trafficReportEmail || enquiries;
+  return { enquiries, traffic };
 }

@@ -15,6 +15,8 @@ export default async function SettingsPage() {
           siteName: settings.siteName,
           tagline: settings.tagline ?? undefined,
           contactEmail: settings.contactEmail ?? undefined,
+          enquiryNotificationEmail: settings.enquiryNotificationEmail ?? undefined,
+          trafficReportEmail: settings.trafficReportEmail ?? undefined,
           contactPhone: settings.contactPhone ?? undefined,
           address: settings.address ?? undefined,
         }}

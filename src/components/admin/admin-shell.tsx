@@ -20,6 +20,7 @@ import {
   LeafIcon,
   ChevronRightIcon,
   MenuIcon,
+  ChartIcon,
 } from "@/components/admin/icons";
 
 const NAV_ICONS: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
@@ -31,6 +32,7 @@ const NAV_ICONS: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement
   industries: LeafIcon,
   products: ImageIcon,
   section: ImageIcon,
+  traffic: ChartIcon,
   settings: GearIcon,
 };
 

@@ -6,7 +6,7 @@ import { updateSettingsAction, type SettingsFormState } from "./actions";
 export function SettingsForm({
   defaultValues,
 }: {
-  defaultValues: { siteName: string; tagline?: string; contactEmail?: string; contactPhone?: string; address?: string };
+  defaultValues: { siteName: string; tagline?: string; contactEmail?: string; enquiryNotificationEmail?: string; trafficReportEmail?: string; contactPhone?: string; address?: string };
 }) {
   const [state, formAction, pending] = useActionState<SettingsFormState, FormData>(updateSettingsAction, undefined);
 
@@ -15,6 +15,8 @@ export function SettingsForm({
       <Field label="Site Name" name="siteName" defaultValue={defaultValues.siteName} error={state?.errors?.siteName} required />
       <Field label="Tagline" name="tagline" defaultValue={defaultValues.tagline} />
       <Field label="Contact Email" name="contactEmail" type="email" defaultValue={defaultValues.contactEmail} error={state?.errors?.contactEmail} />
+      <Field label="Enquiry Notification Email" name="enquiryNotificationEmail" type="email" defaultValue={defaultValues.enquiryNotificationEmail} error={state?.errors?.enquiryNotificationEmail} hint="New enquiries are emailed here. Leave blank to use the Contact Email." />
+      <Field label="Traffic Report Email" name="trafficReportEmail" type="email" defaultValue={defaultValues.trafficReportEmail} error={state?.errors?.trafficReportEmail} hint="Traffic reports are emailed here. Leave blank to use the notification email." />
       <Field label="Contact Phone" name="contactPhone" defaultValue={defaultValues.contactPhone} />
 
       <div className="flex flex-col gap-1">
@@ -57,6 +59,7 @@ function Field({
   defaultValue,
   error,
   required,
+  hint,
 }: {
   label: string;
   name: string;
@@ -64,6 +67,7 @@ function Field({
   defaultValue?: string;
   error?: string[];
   required?: boolean;
+  hint?: string;
 }) {
   return (
     <div className="flex flex-col gap-1">
@@ -78,6 +82,7 @@ function Field({
         required={required}
         className="rounded border border-neutral-300 px-3 py-2 text-sm"
       />
+      {hint && <p className="text-xs text-neutral-500">{hint}</p>}
       {error && <p className="text-sm text-red-600">{error[0]}</p>}
     </div>
   );
